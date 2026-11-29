@@ -8,7 +8,7 @@ Job workers and a simulated organic certification service for F1 (Product Listin
 | Check workers | `src/workers/handlers.js` | `validate-product` and `verify-certificate` |
 | Listing workers | `src/workers/listingWorkers.js` | `save-draft-listing`, `publish-product`, `archieve-listing` |
 | Listing store | `src/store/listings.js` | Simulated in-memory store of listings (DRAFT, PUBLISHED, ARCHIVED); replaced by a database in Task 2 |
-| F2/F2a workers | `src/workers/loadProduct.js`, `findSeasonChanges.js`, `saveStockSeason.js`, `setOrderAvailability.js`, `productStore.js` | F2 and F2a job types, with a simulated product store |
+| F2/F2a workers | `src/workers/loadProduct.js`, `findSeasonChanges.js`, `saveStockSeason.js`, `setOrderAvailability.js`, `flagProductReview.js`, `productStore.js` | F2 and F2a job types, with a simulated product store |
 | Shared workers | `src/workers/notifyProducer.js`, `recordVerificationAudit.js` | Simulated notifications (F1, F2a) and the certification audit (F1a) |
 | Worker runner | `src/index.js` | Connects to Camunda 8 and starts the workers |
 | Simulated service | `src/cert-mock/server.js` | Small web service with five made-up certificates and an outage switch |
@@ -56,6 +56,7 @@ Never commit `.env`; it holds your client secret. It's in `.gitignore`.
 | `set-order-availability` | F2a *Open or close to new orders* | `productId`, `availability` | `ordersOpen`, `updatedStatus` |
 | `notify-producer` | F1 *Notify producer product live*, *Send correction reminder*, *Notify producer listing archieved*; F2a *Notify producer of new status* | task header `template`, `listingId` (F1) or `productId` + `availability` (F2a) | `notificationTemplate`, `notificationMessage` (simulated, no email sent) |
 | `record-verification-audit` | F1a *Record verification outcome* | `certVerified`, `certReason`, `verificationMethod` | `auditRecorded`, `certStatus` |
+| `flag-product-review` | F2 *Flag product for admin review* (after *Bad stock record* catches `INVALID_STOCK` from F2a) | `product.productId` (multi-instance element) or `productId` | `flaggedForReview`, `flaggedProductId`, `reviewReason`, `flaggedAt`; the stored product gets `ordersOpen` = false |
 
 `archive-listing` is also registered, so correcting the spelling in the model doesn't break anything.
 
@@ -66,6 +67,7 @@ Never commit `.env`; it holds your client secret. It's in `.gitignore`.
 | Error code | Thrown by | Caught by |
 |---|---|---|
 | `CERT_SERVICE_UNAVAILABLE` | `verify-certificate`, after 3 failed attempts | F1a *Service Unavailable* → *Review certificate manually* |
+| `INVALID_STOCK` | F2a error end event (negative stock) | F2 *Reconcile stock discrepancy* (T1/T2) or *Bad stock record* → `flag-product-review` (T3) |
 
 ### Form field keys
 
@@ -82,6 +84,17 @@ All problems are reported at once, so the producer can fix everything in one go.
 - All four dates must be real dates. Season end on or after season start. Harvest date not in the future. Best-before after the harvest date and not already passed.
 - If the product contains allergens, at least one of the 14 must be ticked.
 - If organic is claimed: certification body, certificate number and an unexpired certificate expiry date are required.
+
+## Simulate an order (F2 trigger T2)
+
+With the workers running, in a third terminal:
+
+```powershell
+npm run order -- BRFN-DEMO-001 5     # stock 25 -> 20, stays AVAILABLE
+npm run order -- BRFN-DEMO-001 40    # stock below zero -> INVALID_STOCK -> Reconcile stock discrepancy
+```
+
+This publishes the `stock-reduced` message (`productId`, `quantitySold`, `orderId`) that the Use Case 2 order process would send. F2's message start event catches it.
 
 ## Test the outage path
 

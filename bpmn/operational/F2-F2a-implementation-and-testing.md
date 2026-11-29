@@ -109,6 +109,38 @@ Once testing was completed, we changed the timer back to its daily schedule:
 
 This is configured to run at 00:05 UTC each day. Although the scheduled process was successfully tested, we have not yet independently confirmed a later daily execution after restoring the timer.
 
+## Sprint 3 changes after review (29 November 2026)
+
+When we compared the final Web Modeler exports with the workers, we found and fixed these problems:
+
+| Change | Why |
+|---|---|
+| *T1 Producer wants to update stock or season* sets `trigger` = `"PRODUCER"`; *T2 Stock reduced by an order* sets `trigger` = `"ORDER"` and keeps `productId`, `quantitySold` and `orderId` from the message | Nothing set `trigger`, so the route depended on variables typed in when starting a test |
+| *What triggered the update?* now sends `trigger = "ORDER"` to *Calculate new stock level*, with the producer path as the default | The condition was on the producer arrow, so the two routes were swapped |
+| Input mappings on the call activity inside *Re-evaluate each product* (`productId`, `productName`, `quantity`, `seasonStart`, `seasonEnd`, `currentStatus` from `product`) | F2a needs these as top-level variables; inside the multi-instance sub-process they only exist inside `product` |
+| T3 timer set to the cron expression `0 5 0 * * *` | Runs at 00:05 every day, matching the label, without a fixed start date |
+| New worker for `flag-product-review` | *Flag product for admin review* had no worker, so the daily check would wait there forever |
+| `npm run order -- <productId> <quantity>` | Sends the `stock-reduced` message, standing in for the Use Case 2 order process |
+| *Publish product listing* (F1) adds the product to the F2 catalogue | A product listed in F1 can now be restocked and sold in F2 |
+
+The automated tests now number **49**, all passing.
+
+### Tests to repeat with the final models
+
+Record the instance ID and screenshots for each in `screenshots/F2/`.
+
+| ID | Scenario | How to run it | Expected result | Result | Instance ID |
+|---|---|---|---|---|---|
+| F2-01 | T1 producer update | Start F2 from Web Modeler (*Run*) with variables `{"productId": "BRFN-DEMO-001"}`; in Tasklist set quantity 30 | *Load product listing* → producer path → *Update stock and season* → *update valid* Yes → F2a → *Save stock and season dates* → **No status change** (still `AVAILABLE`) | | |
+| F2-02 | T1 sets stock to 0 | As F2-01, quantity 0 | F2a: `OUT_OF_STOCK` → *Open or close to new orders* → *Notify producer of new status* → **Availability updated** | | |
+| F2-03 | T2 order | `npm run order -- BRFN-DEMO-001 5` | Order path → *Calculate new stock level* (25 → 20) → F2a → **Availability up to date** | | |
+| F2-04 | T2 order larger than stock | `npm run order -- BRFN-DEMO-001 40` | `quantity` = −15 → F2a `REJECTED` → `INVALID_STOCK` → *Stock below zero* → *Reconcile stock discrepancy* in Tasklist → enter the real stock → re-evaluated → **Availability up to date** | | |
+| F2-05 | T3 daily check finds a change | Temporarily set the T3 timer to `R/PT1M` and redeploy; first set a product's stored status to one that doesn't match its dates (as in the earlier T3 test) | *Find season changes due today* → *Re-evaluate each product* → F2a updates the status → **Daily check complete**. Then set the timer back to `0 5 0 * * *` | | |
+| F2-06 | T3 finds a bad stock record | As F2-05, with the demo product's `currentQuantity` temporarily set to −3 in `productStore.js` | F2a `REJECTED` → *Bad stock record* → *Flag product for admin review* → **Product flagged**; the terminal shows `[flag-product-review]` | | |
+| F2-07 | F1 to F2 | Publish a product with F1 (gives `LST-0001`), then `npm run order -- LST-0001 5` | F2 loads the F1 product, reduces its stock 20 → 15 and keeps it `AVAILABLE` | | |
+
+The product stores are held in memory, so restarting the workers resets them.
+
 ## Automated Testing
 
 Alongside testing the processes directly in Camunda, we used Node.js automated tests to check the JavaScript workers and their business logic.

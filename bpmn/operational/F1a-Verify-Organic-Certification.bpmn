@@ -11,7 +11,7 @@
       <bpmn:lane id="Lane_1syhugd" name="Marketplace Admin">
         <bpmn:flowNodeRef>Activity_09xhkux</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_1uh642s" name="Marketplace platform(automated)">
+      <bpmn:lane id="Lane_1uh642s" name="Marketplace Platform (automated)">
         <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_1msfq8m</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0z1uj0f</bpmn:flowNodeRef>
@@ -20,7 +20,7 @@
         <bpmn:flowNodeRef>Event_0x1atzi</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="StartEvent_1" name="Cerificate check requested">
+    <bpmn:startEvent id="StartEvent_1" name="Certificate check requested">
       <bpmn:outgoing>Flow_0jyzpcd</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:endEvent id="Event_1msfq8m" name="verification complete">

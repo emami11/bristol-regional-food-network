@@ -1,50 +1,32 @@
 # Operational BPMN Models
 
-## Overview
+The operational models show, step by step, how the two Use Case 1 functionalities run. All four are executable in Camunda 8 and are run end to end with the job workers in [services](../../services/README.md).
 
-This folder contains the operational BPMN diagrams for the two main functionalities selected by our group.
+| Model | Process ID | What it does | Files |
+|---|---|---|---|
+| F1 Product Listing and Validation | `product-listing-validation` | A producer submits a product; it is saved, validated, checked for organic certification where claimed, given an initial availability and published. Invalid listings go back for correction, with a reminder and then archiving if abandoned | [.bpmn](F1-Product-Listing-Validation.bpmn), [.png](F1-Product-Listing-Validation.png) |
+| F1a Verify Organic Certification (called by F1) | `verify-organic-certification` | Asks the (simulated) certification body about the certificate; if the service is down, an administrator reviews it manually. The outcome is recorded for audit | [.bpmn](F1a-Verify-Organic-Certification.bpmn), [.png](F1a-Verify-Organic-Certification.png) |
+| F2 Inventory and Seasonal Availability | `Process_0wi9dp0` | Applies stock and season changes from three triggers: T1 a producer update, T2 an order (`stock-reduced` message), T3 a daily check at 00:05. Negative stock goes to an administrator | [.bpmn](F2-Inventory-Seasonal-Availability.bpmn), [.png](F2-Inventory-Seasonal-Availability.png) |
+| F2a Evaluate Product Availability (called by F2) | `evaluate-product-availability` | Decides availability with the `availability-status` decision, saves stock and season dates, opens or closes the product to orders and notifies the producer if the status changed | [.bpmn](F2a-Evaluate-Product-Availability.bpmn), [.png](F2a-Evaluate-Product-Availability.png) |
 
-The operational models show the steps, decisions and interactions involved in each process in more detail than the strategic BPMN.
+F2 keeps its generated process ID (`Process_0wi9dp0`). Renaming it would deploy a second F2, and both copies would start on the daily timer and on every order message.
 
-## F1 – Product Listing and Validation
+## Supporting files
 
-This process shows how the food producers submit products to the BRFN marketplace and how listings are checked before publication.
+- Forms: [`camunda/forms`](../../camunda/forms/) (`product-submission`, `product-correction`, `manual-cert-review`, `stock-season-update`, `stock-reconciliation`)
+- Decision table: [`camunda/dmn/availability-status.dmn`](../../camunda/dmn/availability-status.dmn), used by F1 and F2a
+- Job workers, simulated certification service and order script: [`services`](../../services/README.md)
 
-The main activities include:
+## Deploying
 
-- Checking submitted product information.
-- Requesting corrections if details are missing or incorrect.
-- Verifying organic certification where required.
-- Reviewing certification problems.
-- Publishing approved listings or rejecting those that do not meet the requirements.
+Deploy in this order, so every form, decision and called process exists before the model that uses it:
 
-The model is also used to show interactions between the producer, BRFN and the certification verification service.
+1. The five forms and `availability-status.dmn`
+2. F1a, then F1
+3. F2a, then F2
 
-**File:** [F1 Operational BPMN Diagram](F1-Product-Listing-Validation.png)
+## Testing and evidence
 
-## F2 – Inventory and Seasonal Availability Management
-
-This process shows how product stock and seasonal availability are managed.
-
-The main activities include:
-
-- Receiving stock updates from producers.
-- Updating product quantities.
-- Checking stock levels and seasonal availability.
-- Updating product availability.
-- Handling stock changes caused by orders.
-
-**File:** [F2 Operational BPMN Diagram](F2-Inventory-Seasonal-Availability.png)
-
-## Camunda Files
-
-The editable BPMN files for both functionalities have been added to GitHub, along with their supporting subprocesses.
-
-- [F1 – Product Listing and Validation](F1-Product-Listing-Validation.bpmn)
-- [F1a – Verify Organic Certification](F1a-Verify-Organic-Certification.bpmn)
-- [F2 – Inventory and Seasonal Availability](F2-Inventory-Seasonal-Availability.bpmn)
-- [F2a – Evaluate Product Availability](F2a-Evaluate-Product-Availability.bpmn)
-
-The Camunda Forms are stored in the [`camunda/forms`](../../camunda/forms/) folder, and the availability decision table is stored in [`camunda/dmn`](../../camunda/dmn/).
-
-The process files and supporting resources are available in GitHub. Deployment and end-to-end testing still need to be verified.
+- [F1 and F1a implementation and testing](F1-F1a-implementation-and-testing.md)
+- [F2 and F2a implementation and testing](F2-F2a-implementation-and-testing.md)
+- Screenshots: [`screenshots`](screenshots/)

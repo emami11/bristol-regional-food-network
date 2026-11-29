@@ -61,6 +61,11 @@ const {
   recordVerificationAuditHandler
 } = require('./workers/recordVerificationAudit');
 
+// F2: Flag a product with a bad stock record for admin review
+const {
+  flagProductReviewHandler
+} = require('./workers/flagProductReview');
+
 // --------------------------------------------------
 // Validate Camunda connection settings
 // --------------------------------------------------
@@ -256,6 +261,20 @@ zeebe.createWorker({
 });
 
 // --------------------------------------------------
+// F2: Flag product for admin review
+// --------------------------------------------------
+
+zeebe.createWorker({
+  taskType: 'flag-product-review',
+
+  taskHandler: (job) => {
+    console.log(`[flag-product-review] job ${job.key}`);
+
+    return flagProductReviewHandler(job);
+  }
+});
+
+// --------------------------------------------------
 // Startup confirmation
 // --------------------------------------------------
 
@@ -271,7 +290,8 @@ const registeredJobTypes = [
   'save-stock-season',
   'set-order-availability',
   'notify-producer',
-  'record-verification-audit'
+  'record-verification-audit',
+  'flag-product-review'
 ];
 
 console.log('----------------------------------------');

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="1921008" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="ffa1f04" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:collaboration id="Collaboration_08by5zo">
     <bpmn:participant id="Participant_01io409" name="BRFN MARKETPLACE" processRef="Process_0wi9dp0" />
     <bpmn:participant id="Participant_1dv3srh" name="Order and checkout process" />
@@ -46,7 +46,7 @@
       <bpmn:incoming>Flow_0f663ju</bpmn:incoming>
       <bpmn:outgoing>Flow_1m60vi0</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:exclusiveGateway id="Gateway_1akep1w" name="what triggered update">
+    <bpmn:exclusiveGateway id="Gateway_1akep1w" name="What triggered the update?" default="Flow_0kgw0ox">
       <bpmn:incoming>Flow_1m60vi0</bpmn:incoming>
       <bpmn:outgoing>Flow_0kgw0ox</bpmn:outgoing>
       <bpmn:outgoing>Flow_1cdezw8</bpmn:outgoing>
@@ -77,7 +77,7 @@
     </bpmn:exclusiveGateway>
     <bpmn:scriptTask id="Activity_1vc5kvd" name="Calculate new stock level">
       <bpmn:extensionElements>
-        <zeebe:script expression="==currentQuantity - quantitySold" resultVariable="quantity" />
+        <zeebe:script expression="=currentQuantity - quantitySold" resultVariable="quantity" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1cdezw8</bpmn:incoming>
       <bpmn:outgoing>Flow_0746lca</bpmn:outgoing>
@@ -113,10 +113,10 @@
       <bpmn:outgoing>Flow_1e7vmlz</bpmn:outgoing>
       <bpmn:multiInstanceLoopCharacteristics>
         <bpmn:extensionElements>
-          <zeebe:loopCharacteristics inputCollection="==productsToCheck" inputElement="product" />
+          <zeebe:loopCharacteristics inputCollection="=productsToCheck" inputElement="product" />
         </bpmn:extensionElements>
       </bpmn:multiInstanceLoopCharacteristics>
-      <bpmn:startEvent id="Event_1eixfg6">
+      <bpmn:startEvent id="Event_1eixfg6" name="Product to check">
         <bpmn:outgoing>Flow_1mbsnxx</bpmn:outgoing>
       </bpmn:startEvent>
       <bpmn:sequenceFlow id="Flow_1mbsnxx" sourceRef="Event_1eixfg6" targetRef="Activity_1xyvime" />
@@ -143,6 +143,14 @@
       <bpmn:callActivity id="Activity_1xyvime" name="Evaluate product availability">
         <bpmn:extensionElements>
           <zeebe:calledElement processId="evaluate-product-availability" propagateAllChildVariables="false" />
+          <zeebe:ioMapping>
+            <zeebe:input source="=product.productId" target="productId" />
+            <zeebe:input source="=product.productName" target="productName" />
+            <zeebe:input source="=product.quantity" target="quantity" />
+            <zeebe:input source="=product.seasonStart" target="seasonStart" />
+            <zeebe:input source="=product.seasonEnd" target="seasonEnd" />
+            <zeebe:input source="=product.currentStatus" target="currentStatus" />
+          </zeebe:ioMapping>
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_1mbsnxx</bpmn:incoming>
         <bpmn:outgoing>Flow_07g9ryk</bpmn:outgoing>
@@ -155,17 +163,15 @@
     <bpmn:sequenceFlow id="Flow_1ef2fhj" sourceRef="Event_1gehfkw" targetRef="Gateway_055e0um" />
     <bpmn:sequenceFlow id="Flow_0f663ju" sourceRef="Gateway_055e0um" targetRef="Activity_0md36d1" />
     <bpmn:sequenceFlow id="Flow_1m60vi0" sourceRef="Activity_0md36d1" targetRef="Gateway_1akep1w" />
-    <bpmn:sequenceFlow id="Flow_0kgw0ox" name="producer" sourceRef="Gateway_1akep1w" targetRef="Gateway_16s6m18">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">==trigger = "ORDER"</bpmn:conditionExpression>
-    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0kgw0ox" name="producer" sourceRef="Gateway_1akep1w" targetRef="Gateway_16s6m18" />
     <bpmn:sequenceFlow id="Flow_1cdezw8" name="order" sourceRef="Gateway_1akep1w" targetRef="Activity_1vc5kvd">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">==trigger = "ORDER"</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=trigger = "ORDER"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_17pytzr" name="No" sourceRef="Gateway_19qq81g" targetRef="Gateway_16s6m18" />
     <bpmn:sequenceFlow id="Flow_0kk197b" sourceRef="Gateway_16s6m18" targetRef="Activity_0geaw7l" />
     <bpmn:sequenceFlow id="Flow_0t5s2b4" sourceRef="Activity_0geaw7l" targetRef="Gateway_19qq81g" />
     <bpmn:sequenceFlow id="Flow_09zcokg" name="yes" sourceRef="Gateway_19qq81g" targetRef="Gateway_1kcmeeb">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">==quantity &gt;= 0 and date(seasonEnd) &gt;= date(seasonStart)</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=quantity &gt;= 0 and date(seasonEnd) &gt;= date(seasonStart)</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0746lca" sourceRef="Activity_1vc5kvd" targetRef="Gateway_1kcmeeb" />
     <bpmn:sequenceFlow id="Flow_0b4ptj7" sourceRef="Activity_0idlqib" targetRef="Gateway_1kcmeeb" />
@@ -175,11 +181,19 @@
     <bpmn:sequenceFlow id="Flow_03zykoj" sourceRef="Activity_1py5zcg" targetRef="Gateway_055scmu" />
     <bpmn:sequenceFlow id="Flow_0cjqqv2" name="No" sourceRef="Gateway_055scmu" targetRef="Event_16nfelq" />
     <bpmn:sequenceFlow id="Flow_0lr6a55" name="yes" sourceRef="Gateway_055scmu" targetRef="Activity_0qplbbt">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">==count(productsToCheck) &gt; 0</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=count(productsToCheck) &gt; 0</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_1e7vmlz" sourceRef="Activity_0qplbbt" targetRef="Event_1rrpqs3" />
     <bpmn:sequenceFlow id="Flow_05hn0xt" sourceRef="Event_0ofxz4l" targetRef="Activity_0idlqib" />
     <bpmn:startEvent id="Event_1gehfkw" name="T2 Stock reduced by an order">
+      <bpmn:extensionElements>
+        <zeebe:ioMapping>
+          <zeebe:output source="=&#34;ORDER&#34;" target="trigger" />
+          <zeebe:output source="=productId" target="productId" />
+          <zeebe:output source="=quantitySold" target="quantitySold" />
+          <zeebe:output source="=orderId" target="orderId" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
       <bpmn:outgoing>Flow_1ef2fhj</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_161263r" messageRef="Message_1u936fj" />
     </bpmn:startEvent>
@@ -187,7 +201,7 @@
       <bpmn:extensionElements />
       <bpmn:outgoing>Flow_0t21fd7</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TimerEventDefinition_0877z2r">
-        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/P1D</bpmn:timeCycle>
+        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">0 5 0 * * *</bpmn:timeCycle>
       </bpmn:timerEventDefinition>
     </bpmn:startEvent>
     <bpmn:callActivity id="evaluate-product-availability" name="Evaluate product availability">
@@ -202,6 +216,11 @@
       <bpmn:errorEventDefinition id="ErrorEventDefinition_1tieg8k" errorRef="Error_1vhxdkb" />
     </bpmn:boundaryEvent>
     <bpmn:startEvent id="StartEvent_1" name="T1 Producer wants to update stock or season">
+      <bpmn:extensionElements>
+        <zeebe:ioMapping>
+          <zeebe:output source="=&#34;PRODUCER&#34;" target="trigger" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
       <bpmn:outgoing>Flow_1y0ugc3</bpmn:outgoing>
     </bpmn:startEvent>
   </bpmn:process>
@@ -290,6 +309,9 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_1eixfg6_di" bpmnElement="Event_1eixfg6">
         <dc:Bounds x="1710" y="602" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1690" y="645" width="77" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0gisu0t_di" bpmnElement="Activity_0gisu0t">
         <dc:Bounds x="1880" y="700" width="100" height="80" />
