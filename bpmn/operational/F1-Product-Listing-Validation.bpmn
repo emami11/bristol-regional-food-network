@@ -203,13 +203,13 @@
     <bpmn:boundaryEvent id="Event_19rhqoz" name="3 days without correction" cancelActivity="false" attachedToRef="Activity_11kps77">
       <bpmn:outgoing>Flow_1vqphrk</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TimerEventDefinition_05gv7sd">
-        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT2M</bpmn:timeDuration>
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P3D</bpmn:timeDuration>
       </bpmn:timerEventDefinition>
     </bpmn:boundaryEvent>
     <bpmn:boundaryEvent id="Event_1x5wg90" name="7 days without correction" attachedToRef="Activity_11kps77">
       <bpmn:outgoing>Flow_1brgpwm</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TimerEventDefinition_1lu6ukz">
-        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT5M</bpmn:timeDuration>
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P7D</bpmn:timeDuration>
       </bpmn:timerEventDefinition>
     </bpmn:boundaryEvent>
     <bpmn:sequenceFlow id="Flow_1vqphrk" sourceRef="Event_19rhqoz" targetRef="Activity_198g1oa" />
