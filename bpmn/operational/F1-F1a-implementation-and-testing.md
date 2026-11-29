@@ -47,18 +47,21 @@ For each run, record the Camunda process instance ID (Operate) and save two scre
 
 | ID | Scenario | Steps | Expected path and result | Result | Instance ID |
 |---|---|---|---|---|---|
-| F1-01 | Valid, non-organic | Submit the test data | *Save draft listing* → *Validate product details* (`isValid` = true) → *organic claimed* No → *Determine initial availability* (`AVAILABLE`) → *Publish product listing* → *Notify producer product live* → **Product Published** | | |
+| F1-01 | Valid, non-organic | Submit the test data | *Save draft listing* → *Validate product details* (`isValid` = true) → *organic claimed* No → *Determine initial availability* (`AVAILABLE`) → *Publish product listing* → *Notify producer product live* → **Product Published** | Passed — F1 v1 reached Product Published | `2251799869891706` |
 | F1-02 | Valid organic certificate | Test data, organic ticked, Soil Association, `BOS-1001`, expiry 2027-12-31 | F1 calls F1a: *Request certificate verification* (`certVerified` = true) → *Record verification outcome* (`verificationMethod` = `AUTOMATIC`) → back in F1 → **Product Published** | | |
-| F1-03 | Invalid details, then corrected | Price 0, postcode `XYZ` | *Details valid* No → *Correct product details* lists both errors → fix them → same `listingId` → **Product Published** | | |
+| F1-03 | Invalid details, then corrected | Price 0, postcode `XYZ` | *Details valid* No → *Correct product details* lists both errors → fix them → same `listingId` → **Product Published** | Partial — F1 v2 reached Correct product details; correction and publication not yet verified | `4503599683029085` |
 | F1-04 | Expired certificate | Organic, Soil Association, `BOS-2001` | `certVerified` = false → *Correct product details* shows the certificate reason | | |
 | F1-05 | Wrong certification body | Organic, Organic Farmers & Growers, `BOS-1001` | `certVerified` = false, reason says the body doesn't match | | |
 | F1-06 | Certification service down | Switch the mock off (see services README), then submit with `BOS-1001` | Terminal shows 3 attempts → `CERT_SERVICE_UNAVAILABLE` → *Review certificate manually* in Tasklist → approve → *Record verification outcome* (`MANUAL`) → **Product Published** | | |
-| F1-07 | Correction reminder | Run F1-03 but leave the correction task open for 2 minutes | *3 days without correction* fires → *Send correction reminder* → **Reminder set**; the correction task is still open | | |
-| F1-08 | Abandoned listing archived | Leave the correction task open for 5 minutes | *7 days without correction* fires → *Archive draft listing* → *Notify producer listing archived* → **Listing Archived** | | |
+| F1-07 | Correction reminder | Run F1-03 but leave the correction task open for 3 days | *3 days without correction* fires → *Send correction reminder* → **Reminder set**; the correction task is still open | | |
+| F1-08 | Abandoned listing archived | Leave the correction task open for 7 days | *7 days without correction* fires → *Archive draft listing* → *Notify producer listing archived* → **Listing Archived** | | |
 | F1-09 | Listed before its season | Available from 2027-03-01 | Published with availability `NOT_YET_IN_SEASON` and `ordersOpen` = false | | |
 
-The F1 timers are `PT2M` and `PT5M` for testing. Their labels say 3 and 7 days; set them to `P3D` and `P7D` after the demonstration.
+The F1 timers are configured as `P3D` (3 days) for the correction reminder and `P7D` (7 days) for automatic archival. The full-duration timer scenarios have not yet been verified through live execution.
+
+
+The F1-01 result was observed on F1 version 1. F1-03 was observed on F1 version 2 but has not yet completed its correction path. A separate F1a version 3 execution successfully verified an organic certificate; this does not by itself establish that the full F1-02 parent-to-child path passed.
 
 ## Automated tests
 
-`npm test` in `services` runs 49 tests (29 November 2026: 49 passed, 0 failed). They cover every validation rule, every certificate outcome including the outage, the listing store, and the hand-over of a published product from F1 to F2 (`f1ToF2.test.js`).
+`npm test` in `services` runs 50 tests (29 November 2026: 50 passed, 0 failed). They cover every validation rule, every certificate outcome including the outage, the listing store, and the hand-over of a published product from F1 to F2 (`f1ToF2.test.js`).
