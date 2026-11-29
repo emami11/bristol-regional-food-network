@@ -1,33 +1,67 @@
-// Simulated listing store for F1.
-// Keeps product listings in memory while the workers run, so the demo can show a listing
-// moving from DRAFT to PUBLISHED or ARCHIVED. It is emptied when the workers restart.
-// Task 2 replaces this with the marketplace database; the functions below are the interface
-// the workers use, so only this file needs to change.
+const fs = require('node:fs');
+const path = require('node:path');
 
-const listings = new Map();
-let nextNumber = 1;
+// Persistent demonstration store for F1.
+// Designed for one running worker application.
+const DATA_FILE = process.env.BRFN_LISTINGS_FILE ||
+  path.join(__dirname, '../../data/listings.json');
 
-// The product fields from the submission form that are kept on a listing.
 const LISTING_FIELDS = [
   'productName', 'description', 'category', 'price', 'unit', 'quantity',
-  'seasonStart', 'seasonEnd', 'farmOrigin', 'farmPostcode', 'harvestDate', 'bestBefore',
-  'containsAllergens', 'allergens', 'organicClaimed', 'certBody', 'certNumber', 'certExpiry'
+  'seasonStart', 'seasonEnd', 'farmOrigin', 'farmPostcode',
+  'harvestDate', 'bestBefore', 'containsAllergens', 'allergens',
+  'organicClaimed', 'certBody', 'certNumber', 'certExpiry'
 ];
 
+function emptyState() {
+  return { nextNumber: 1, listings: {} };
+}
+
+function readState() {
+  try {
+    return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      return emptyState();
+    }
+    throw error;
+  }
+}
+
+function writeState(state) {
+  fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
+
+  const temporaryFile = `${DATA_FILE}.${process.pid}.tmp`;
+
+  fs.writeFileSync(
+    temporaryFile,
+    JSON.stringify(state, null, 2),
+    'utf8'
+  );
+
+  fs.renameSync(temporaryFile, DATA_FILE);
+}
+
 function pickFields(variables) {
-  const out = {};
-  for (const f of LISTING_FIELDS) if (variables[f] !== undefined) out[f] = variables[f];
-  return out;
+  const result = {};
+
+  for (const field of LISTING_FIELDS) {
+    if (variables[field] !== undefined) {
+      result[field] = variables[field];
+    }
+  }
+
+  return result;
 }
 
-function newListingId() {
-  return `LST-${String(nextNumber++).padStart(4, '0')}`;
-}
-
-// Creates a draft, or updates it if the listing already exists (a resubmission after correction).
 function saveDraft(variables, now = new Date().toISOString()) {
-  const listingId = variables.listingId || newListingId();
-  const existing = listings.get(listingId);
+  const state = readState();
+
+  const listingId = variables.listingId ||
+    `LST-${String(state.nextNumber++).padStart(4, '0')}`;
+
+  const existing = state.listings[listingId];
+
   const listing = {
     ...(existing || { createdAt: now }),
     ...pickFields(variables),
@@ -35,27 +69,53 @@ function saveDraft(variables, now = new Date().toISOString()) {
     status: 'DRAFT',
     updatedAt: now
   };
-  listings.set(listingId, listing);
+
+  state.listings[listingId] = listing;
+  writeState(state);
+
   return listing;
 }
 
-// Changes the status of an existing listing. Returns null if there is no such listing.
-function setStatus(listingId, status, extra = {}, now = new Date().toISOString()) {
-  const listing = listings.get(listingId);
-  if (!listing) return null;
-  const updated = { ...listing, ...extra, status, updatedAt: now };
-  listings.set(listingId, updated);
+function setStatus(
+  listingId,
+  status,
+  extra = {},
+  now = new Date().toISOString()
+) {
+  const state = readState();
+  const listing = state.listings[listingId];
+
+  if (!listing) {
+    return null;
+  }
+
+  const updated = {
+    ...listing,
+    ...extra,
+    status,
+    updatedAt: now
+  };
+
+  state.listings[listingId] = updated;
+  writeState(state);
+
   return updated;
 }
 
 function getListing(listingId) {
-  return listings.get(listingId) || null;
+  const state = readState();
+  return state.listings[listingId] || null;
 }
 
-// For tests only.
+// For automated tests only.
 function reset() {
-  listings.clear();
-  nextNumber = 1;
+  fs.rmSync(DATA_FILE, { force: true });
 }
 
-module.exports = { saveDraft, setStatus, getListing, reset, LISTING_FIELDS };
+module.exports = {
+  saveDraft,
+  setStatus,
+  getListing,
+  reset,
+  LISTING_FIELDS
+};
