@@ -18,29 +18,28 @@ Also, the team should keep project documentation, make records about the partici
 
 Product backlog contains a list of the major components of the task involved in the entire process. The priorities may vary depending on the importance of the items for the final assessment outcomes.
 
-2. Product Backlog
-ID	Task	Priority	Sprint
-PB1	Analyse the BRFN case study and assessment brief	High	Sprint 1
-PB2	Determine the key business processes	High	Sprint 1
-PB3	Determine stakeholders and their roles	High	Sprint 1
-PB4	Identify two critical functionalities	High	Sprint 1
-PB5	Formulate the strategic BPMN model	High	Sprint 1
-PB6	Formulate the initial project requirements	High	Sprint 1
-PB7	Construct the product backlog and sprint plan	High	Sprint 1
-PB8	Analyse Sprint 1 deliverables	High	Sprint 1
-PB9	Generate the i* Strategic Dependency Model	High	Sprint 2
-PB10	Generate the i* Strategic Rationale Model	High	Sprint 2
-PB11	Improve the strategic BPMN	High	Sprint 2
-PB12	Construct the F1 Operational BPMN	High	Sprint 2
-PB13	Construct the F2 Operational BPMN	High	Sprint 2
-PB14	Construct traceability between the models	High	Sprint 2
-PB15	Construct Camunda Forms for F1 and F2	High	Sprint 2
-PB16	Construct process variables, gateways and business rules	High	Sprint 2
-PB17	Start service-task construction and process testing	High	Sprint 2
-PB18	Finish Camunda processes implementation	In progress but not confirmed	Sprint 3
-PB19	Perform tests of process workflows	Testing began but is not finished	Sprint 3
-PB20	Make final analysis and provide evidence	in progress	Sprint 3
-
+| ID | Task | Priority | Sprint | Status |
+|---|---|---|---|---|---|
+| PB1 | Analyse the BRFN case study and assessment brief | High | Sprint 1 | See sprint tracker |
+| PB2 | Determine the key business processes | High | Sprint 1 | See sprint tracker |
+| PB3 | Determine stakeholders and their roles | High | Sprint 1 | See sprint tracker |
+| PB4 | Identify two critical functionalities | High | Sprint 1 | See sprint tracker |
+| PB5 | Formulate the strategic BPMN model | High | Sprint 1 | See sprint tracker |
+| PB6 | Formulate the initial project requirements | High | Sprint 1 | See sprint tracker |
+| PB7 | Construct the product backlog and sprint plan | High | Sprint 1 | See sprint tracker |
+| PB8 | Analyse Sprint 1 deliverables | High | Sprint 1 | See sprint tracker |
+| PB9 | Generate the i* Strategic Dependency Model | High | Sprint 2 | See sprint tracker |
+| PB10 | Generate the i* Strategic Rationale Model | High | Sprint 2 | See sprint tracker |
+| PB11 | Improve the strategic BPMN | High | Sprint 2 | See sprint tracker |
+| PB12 | Construct the F1 Operational BPMN | High | Sprint 2 | See sprint tracker |
+| PB13 | Construct the F2 Operational BPMN | High | Sprint 2 | See sprint tracker |
+| PB14 | Construct traceability between the models | High | Sprint 2 | See sprint tracker |
+| PB15 | Construct Camunda Forms for F1 and F2 | High | Sprint 2 | See sprint tracker |
+| PB16 | Construct process variables, gateways and business rules | High | Sprint 2 | See sprint tracker |
+| PB17 | Start service-task construction and process testing | High | Sprint 2 | See sprint tracker |
+| PB18 | Complete Camunda process implementation | High | Sprint 3 | Implemented; final integration verification outstanding |
+| PB19 | Perform normal and exceptional process tests | High | Sprint 3 | Partially verified |
+| PB20 | Complete final analysis and contribution evidence | High | Sprint 3 | In progress |
 
 ## 3. Sprint 1
 
@@ -201,17 +200,7 @@ The backlog will continue to be updated in accordance with the completion of rem
 
 ## 9. Current Priorities
 
-Current priorities revolve around implementing and assessing the performance of Sprint 3.
-
-- Observe the completion and execution of the chosen F1, F1a, F2 and F2a processes.
-- Observe the service-task workers, Camunda forms, process variables and DMN implementation.
-- Document the outcome of the process tests that are normal and exceptional.
-- Observe the issues that are outstanding in implementation and dependency between the group members.
-- Update the traceability of the requirements using the evidence of implementation and testing.
-- Document the progress and contributions of individuals.
-- Facilitate the taking of screenshots, process evidence and demonstration.
-
-Tasks will be marked as complete only after reviewing the evidence of implementation or testing.
+Following the 29–30 November implementation updates, the focus is final verification and assessment preparation. Prioritise the outstanding work in Section 10.1 and the actions in Section 12. Completion requires reviewed evidence, not simply the presence of code or models.
 
 ## 10. Connection to Future Sprints
 
@@ -234,21 +223,44 @@ Sprint 3 will utilise the results from Sprint 2 to complete, test and evaluate t
 
 ## 10.1 Sprint 3 Task Tracker
 
-| Component | Evidence | Verification outstanding |
-|---|---|---|
-| F1 Product listing | BPMN and forms are operational | Submission, validation, corrections, publication, notification |
-| F1a Organic certification | Subprocess and manual review form | Automation, service failure, admin decision |
-| F2 Inventory management | BPMN is operational | Producer updates, order-driven updates, daily checks |
-| F2a Availability | Subprocess and DMN | Decision output and integration with F1/F2 |
-| Service-task workers | Reference to worker code in documentation of sprint 2 | Verify deployment, type and returned variables of jobs |
-| Requirements traceability | Traced requirements R1-R15 in document | Add actual test results and references |
+**Last reviewed:** 30 November 2026
+
+| Component | Current evidence | Outstanding work | Status |
+|---|---|---|---|
+| Strategic BPMN and i* SD/SR | Models and traceability available | Final consistency review | Review required |
+| F1 Product Listing | Non-organic publication passed on v1; v2 reached correction task | Complete correction and remaining scenarios on final version | Partially verified |
+| F1a Organic Certification | Independent certificate verification successful on v3 | Full parent-to-child publication and manual fallback | Partially verified |
+| F2 Inventory Management | Producer update, order reduction and daily checks demonstrated | Repeat tests on final models | Partially verified |
+| F2a Availability | Availability reevaluation demonstrated | Remaining decision and exception paths | Partially verified |
+| Camunda Forms | Five forms implemented | Correction, manual review and reconciliation tests | Partially verified |
+| Availability DMN | Shared decision implemented | Verify relevant outcomes in final live tests | Implemented |
+| Service workers | Job workers implemented; F1 test document reports 50 passing automated tests | Confirm deployment and reconcile test counts | Implemented |
+| F1–F2 integration | Publication adds product to catalogue; automated handover test exists | Live inventory update of newly published product | Partially verified |
+| Traceability | R1–R15 mapped to models, workers and tests | Final consistency and live evidence review | In progress |
+| LESP | Dedicated document available | Review against final implementation | Documented |
+| Task 2 readiness | Interfaces and carried-forward actions documented | Group review | Documented |
+| Contribution matrix | Responsibilities recorded | Agree percentages, signatures and dates | In progress |
+| Final demonstration | Execution evidence available | Complete tests and rehearse | In progress |
+
+### Sprint 3 Progress Evidence
+
+- `11fca09` – Model and form fixes, F1–F2 handover and order integration.
+- `6ccd693` – Persistent F1 listing storage.
+- `04c7c59` – Restored three-day and seven-day correction timers.
+- `544aa1d`, `644cc7b`, `f302da3` – F1/F1a test results, screenshots and documentation.
+
+Detailed results and instance IDs remain in the [F1/F1a testing document](../../bpmn/operational/F1-F1a-implementation-and-testing.md) and [F2/F2a testing document](../../bpmn/operational/F2-F2a-implementation-and-testing.md).
 
 ### Sprint 3 Current Blockers and Dependencies
 
-- There is no confirmation of end-to-end F1 and F2 processes execution.
-- The `validate-product` task needs confirmation of an active worker.
-- There is no execution evidence of integrations of certification, availability and notifications.
-- Tests results should be recorded before tasks completed.
+- F1/F1a alternative and exception paths remain unverified in live execution.
+- F2/F2a final-version regression tests and live F1–F2 handover remain outstanding.
+- Full-duration F1 timers and restored F2 daily schedule require execution confirmation.
+- Test documentation reports inconsistent totals (49 and 50); confirm the latest run.
+- Contribution matrix requires group agreement and signatures.
+- GitHub issues #35–#39 remain open pending evidence review.
+
+The previous missing validation-worker blocker is resolved at implementation level. Live execution and final integration verification remain necessary.
 
 ### 11 Acceptance criteria for Sprint 3 tasks
 
@@ -265,13 +277,18 @@ Proof might consist of:
 
 ### 12 Next actions
 
-- Confirm the implementation and deployment of service-workers.
-- Test submission, validation, correction and publishing of F1.
-- Test the certification service and manual review of F1a.
-- Test the integration of F1 availability with the DMN.
-- Coordinate F2 and F2a testing with group members responsible for their implementation.
-- Update traceability document and backlog based on real results.
-- Collect proofs and make preparations for the final group presentation.
+| Priority | Action | Expected outcome |
+|---|---|---|
+| High | Complete F1 correction and F1a manual review tests | Verified alternative and exception flows |
+| High | Repeat F2/F2a tests on final models | Final regression evidence |
+| High | Demonstrate live F1–F2 handover | Newly published product managed through F2 |
+| High | Review issues #35–#39 | Close only when evidence supports completion |
+| High | Finalise traceability and backlog statuses | Accurate verification record |
+| High | Complete contribution matrix | Agreed percentages, signatures and dates |
+| High | Rehearse final demonstration | Members prepared to explain contributions |
+| Medium | Reconcile documentation | Confirm test counts, timers and limitations |
+
+Review progress at the 1 December 2026 stand-up. This update was prepared with ChatGPT assistance using the repository evidence; live tests were not independently rerun.
 
 ## 13. Conclusion
 
