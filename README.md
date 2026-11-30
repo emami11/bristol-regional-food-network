@@ -26,7 +26,7 @@ This project follows an Agile approach across three sprints.
 | Folder or file | Contents |
 |---|---|
 | [docs/business-analysis](docs/business-analysis/README.md), [docs/stakeholder-analysis](docs/stakeholder-analysis/README.md), [docs/actor-analysis.md](docs/actor-analysis.md) | Sprint 1 analysis |
-| [docs/requirements](docs/requirements/README.md) | Functionalities, backlog and sprint plan, [model traceability](docs/requirements/model-traceability.md) |
+| [docs/requirements](docs/requirements/README.md) | Functionalities, backlog and sprint plan, [business rules and process variables](docs/requirements/business-rules-and-variables.md), [model traceability](docs/requirements/model-traceability.md) |
 | [models/istar](models/istar/README.md) | i\* SD and SR models (piStar files and images) |
 | [bpmn/strategic](bpmn/strategic/README.md) | Strategic BPMN, Sprint 1 and refined Sprint 2 |
 | [bpmn/operational](bpmn/operational/README.md) | F1, F1a, F2, F2a (`.bpmn` and `.png`), testing records and screenshots |
@@ -75,6 +75,7 @@ All members contribute to group discussions, modelling reviews and project decis
 | Requirements | Selection and scoping of the two major functionalities, with the criteria used to choose them | [PROPOSED-FUNCTIONALITIES.md](docs/requirements/PROPOSED-FUNCTIONALITIES.md) |
 | Operational BPMN | F1 Product Listing and Validation, with F1a Verify Organic Certification as a called process | [F1](bpmn/operational/F1-Product-Listing-Validation.bpmn), [F1a](bpmn/operational/F1a-Verify-Organic-Certification.bpmn) |
 | Operational BPMN | F2 Inventory and Seasonal Availability, with F2a Evaluate Product Availability as a called process | [F2](bpmn/operational/F2-Inventory-Seasonal-Availability.bpmn), [F2a](bpmn/operational/F2a-Evaluate-Product-Availability.bpmn) |
+| Business rules | Validation, certification, listing, availability and stock rules, the gateway conditions, and every process variable | [business-rules-and-variables.md](docs/requirements/business-rules-and-variables.md) |
 | Camunda | User task forms and the availability decision table (DMN) | [camunda/forms](camunda/forms), [camunda/dmn](camunda/dmn) |
 | Services | F1 and F1a job workers, the simulated organic certification service, and automated tests | [services](services/README.md) |
 | Traceability and testing | Model traceability, F1 test scenarios, legal/ethical/social/professional review, Task 2 readiness | [model-traceability.md](docs/requirements/model-traceability.md), [F1 testing](bpmn/operational/F1-F1a-implementation-and-testing.md), [LESP](docs/legal-ethical-social-professional.md), [Task 2 readiness](docs/task2-readiness.md) |

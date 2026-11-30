@@ -1,4 +1,13 @@
 // F1 hands a published product to F2: the integration between the two processes.
+const os = require('node:os');
+const path = require('node:path');
+
+// Use a temporary listings file so the test never touches data/listings.json.
+process.env.BRFN_LISTINGS_FILE = path.join(
+  os.tmpdir(),
+  `brfn-f1tof2-test-${process.pid}.json`
+);
+
 const test = require('node:test');
 const assert = require('node:assert/strict');
 

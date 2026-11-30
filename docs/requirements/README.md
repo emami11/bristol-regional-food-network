@@ -44,3 +44,9 @@ Our focus is on product listings, validation, stock management and seasonal avai
 
 Customer checkout and payment processing are outside our selected use case, although stock updates from orders may be used as an integration point.
 
+## Related documents
+
+- [Business rules and process variables](business-rules-and-variables.md): every rule and variable in F1, F1a, F2 and F2a, and where each is enforced
+- [Model traceability](model-traceability.md): requirements traced through i*, strategic BPMN, operational BPMN and the implementation
+- [Proposed functionalities](PROPOSED-FUNCTIONALITIES.md)
+- [Backlog and sprint plan](backlog-and-sprint-plan.md)

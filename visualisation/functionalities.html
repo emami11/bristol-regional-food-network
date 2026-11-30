@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRFN Functionalities</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column of stacked studies; the tracer and explorers open into multi-column grids on wide screens. */
+:root {
+  --bg: #e9eeec; --surface: #ffffff; --sunk: #f3f6f5;
+  --ink: #1b2227; --muted: #56636c; --line: #d3dbd9;
+  --accent: #0b5f7a; --accent-soft: #dceef4;
+  --f1: #0f7a5c; --f1-bg: #e1f2ec;
+  --f2: #8a4fb3; --f2-bg: #efe6f7;
+  --warn: #9a5a00; --warn-bg: #f7ecdc;
+  --bad: #b3261e; --bad-bg: #f8e3e1;
+  --added: #9a5a00; --added-bg: #f7ecdc;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1417; --surface: #171f24; --sunk: #1d272d;
+    --ink: #e5ebee; --muted: #9babb4; --line: #29343b;
+    --accent: #6cc0dc; --accent-soft: #15323d;
+    --f1: #5fcfa6; --f1-bg: #123329; --f2: #c39be6; --f2-bg: #2a1d3b;
+    --warn: #e7b062; --warn-bg: #36270f; --bad: #f08b83; --bad-bg: #3a1714;
+    --added: #e7b062; --added-bg: #36270f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1417; --surface: #171f24; --sunk: #1d272d;
+  --ink: #e5ebee; --muted: #9babb4; --line: #29343b;
+  --accent: #6cc0dc; --accent-soft: #15323d;
+  --f1: #5fcfa6; --f1-bg: #123329; --f2: #c39be6; --f2-bg: #2a1d3b;
+  --warn: #e7b062; --warn-bg: #36270f; --bad: #f08b83; --bad-bg: #3a1714;
+  --added: #e7b062; --added-bg: #36270f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0;
+  background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 40px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 800 clamp(30px, 5vw, 52px)/1.02 var(--display); font-stretch: 78%; letter-spacing: -.015em; margin: 8px 0 0; text-wrap: balance; }
+h1 .f1 { color: var(--f1); } h1 .f2 { color: var(--f2); }
+h2 { font: 700 clamp(22px, 2.6vw, 28px)/1.1 var(--display); font-stretch: 86%; margin: 6px 0 6px; text-wrap: balance; }
+h3 { font: 700 18px/1.2 var(--display); font-stretch: 92%; margin: 0 0 8px; }
+p { margin: 0 0 10px; max-width: 68ch; }
+.lede { color: var(--muted); font-size: 18px; margin-top: 10px; }
+.muted { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; min-width: 0; }
+section > header { margin-bottom: 14px; }
+.tag { display: inline-block; font: 500 11px/1 var(--mono); letter-spacing: .04em; padding: 4px 6px 3px; border-radius: 4px; white-space: nowrap; vertical-align: 1px; }
+.tag.f1 { background: var(--f1-bg); color: var(--f1); }
+.tag.f2 { background: var(--f2-bg); color: var(--f2); }
+.tag.added { background: var(--added-bg); color: var(--added); }
+.tag.uc { background: var(--accent-soft); color: var(--accent); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Lifecycle band */
+.life { display: grid; grid-template-columns: auto minmax(0, 1.2fr) auto minmax(0, 1.4fr); gap: 0; align-items: stretch; margin-top: 18px; }
+.life .end { display: grid; place-items: center; padding: 14px; font: 600 14px/1.25 var(--body); text-align: center; color: var(--muted); }
+.life .end b { display: block; color: var(--ink); font-size: 15px; }
+.zone { border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.zone.f1 { background: var(--f1-bg); border: 1px solid color-mix(in srgb, var(--f1) 35%, transparent); }
+.zone.f2 { background: var(--f2-bg); border: 1px solid color-mix(in srgb, var(--f2) 35%, transparent); }
+.zone .label { font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.zone.f1 .label { color: var(--f1); } .zone.f2 .label { color: var(--f2); }
+.zone h3 { margin: 6px 0 4px; font-size: 22px; }
+.zone p { font-size: 15px; margin: 0; }
+.zone .meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font: 500 12px/1 var(--mono); background: var(--surface); border: 1px solid var(--line); padding: 5px 7px; border-radius: 999px; }
+.arrow { display: grid; place-items: center; color: var(--muted); font: 600 22px/1 var(--body); padding: 0 8px; }
+.triggers { display: grid; gap: 6px; margin-top: 10px; }
+.trig { display: flex; gap: 8px; align-items: baseline; font-size: 14px; }
+.trig span:first-child { font: 500 12px var(--mono); color: var(--f2); min-width: 1.6em; }
+@media (max-width: 860px) {
+  .life { grid-template-columns: minmax(0, 1fr); }
+  .arrow { transform: rotate(90deg); padding: 6px 0; }
+  .life .end { padding: 6px; }
+}
+
+/* Tracer */
+.tracer { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .tracer { grid-template-columns: minmax(0, 1fr); } }
+.sentences { display: grid; gap: 6px; }
+.sent { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 8px; text-align: left; background: var(--sunk); border: 1px solid transparent; border-radius: 8px; padding: 9px 10px; cursor: pointer; font-size: 15px; line-height: 1.45; }
+.sent:hover { border-color: var(--line); }
+.sent[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.sent .n { font: 500 12px/1.9 var(--mono); color: var(--accent); }
+.steps { display: grid; gap: 8px; }
+.steps h3 { display: flex; align-items: center; gap: 8px; }
+.step { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); transition: opacity .2s, border-color .2s, box-shadow .2s; }
+.step .t { font-weight: 600; }
+.step .d { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.step .refs { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+.step .who { font: 500 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.step.trigger { border-style: dashed; }
+.step.exc { border-left: 3px solid var(--warn); }
+.tracing .step { opacity: .32; }
+.tracing .step.on { opacity: 1; box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); }
+.showadded .step { opacity: .32; }
+.showadded .step.isadded { opacity: 1; box-shadow: 0 0 0 2px var(--added); border-color: var(--added); }
+.tracerbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 8px 12px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.verdict { font-size: 14px; color: var(--muted); }
+
+/* Explorers */
+.explorers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .explorers { grid-template-columns: minmax(0, 1fr); } }
+.controls { display: grid; gap: 12px; margin: 12px 0 16px; }
+.ctl label, .ctl .lab { display: block; font: 500 12px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 11px; cursor: pointer; font-size: 14px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.seg button:disabled { opacity: .4; cursor: default; }
+.path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: p; }
+.path li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; position: relative; padding-bottom: 10px; }
+.path li::before { counter-increment: p; content: counter(p); font: 500 11px/22px var(--mono); text-align: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sunk); border: 1px solid var(--line); color: var(--muted); }
+.path li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 24px; bottom: 2px; width: 1px; background: var(--line); }
+.path .who { font: 500 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); display: block; margin-top: 3px; }
+.path li.exc::before { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.path li.ok::before { background: var(--f1-bg); color: var(--f1); border-color: var(--f1); }
+.path li.bad::before { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.outcome { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; padding: 12px; border-radius: 8px; background: var(--sunk); }
+.status { font: 700 15px/1 var(--display); font-stretch: 92%; padding: 7px 10px; border-radius: 6px; }
+.status.good { background: var(--f1-bg); color: var(--f1); }
+.status.closed { background: var(--bad-bg); color: var(--bad); }
+.status.wait { background: var(--warn-bg); color: var(--warn); }
+.inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .inputs { grid-template-columns: minmax(0, 1fr); } }
+.inputs input { width: 100%; font: 500 15px var(--mono); color: var(--ink); background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.rules { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 14px; }
+.rules th, .rules td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rules th { font: 500 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.rules tr.fire td { background: var(--accent-soft); }
+.rules tr.fire td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.tablewrap { overflow-x: auto; }
+
+/* Matrix and scope */
+.matrix { width: 100%; border-collapse: collapse; font-size: 15px; }
+.matrix th, .matrix td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.matrix thead th { font: 500 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.matrix td:first-child { font-weight: 600; white-space: nowrap; }
+.matrix .tick { color: var(--f1); font-weight: 700; margin-right: 4px; }
+.twocol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 760px) { .twocol { grid-template-columns: minmax(0, 1fr); } }
+.scope ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.road { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+@media (max-width: 760px) { .road { grid-template-columns: minmax(0, 1fr); } }
+.road div { padding: 14px 16px; background: var(--surface); border-right: 1px solid var(--line); }
+.road div:last-child { border-right: 0; }
+@media (max-width: 760px) { .road div { border-right: 0; border-bottom: 1px solid var(--line); } .road div:last-child { border-bottom: 0; } }
+.road .when { font: 500 12px/1 var(--mono); color: var(--muted); }
+.road .now { background: var(--accent-soft); }
+.road b { display: block; margin: 6px 0 4px; font: 700 17px/1.2 var(--display); font-stretch: 92%; }
+.road p { font-size: 14px; margin: 0; }
+.quote { font: 700 clamp(20px, 2.4vw, 26px)/1.25 var(--display); font-stretch: 88%; text-wrap: balance; max-width: 40ch; margin: 0; }
+footer { color: var(--muted); font-size: 13px; max-width: 90ch; }
+@media (prefers-reduced-motion: reduce) { .step { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">DESD · Task 1 · Group 14 · Use Case 1</div>
+    <h1><span class="f1">F1</span> gets a product on. <span class="f2">F2</span> keeps it right.</h1>
+    <p class="lede">Our two major functionalities, how they split Use Case 1 between them, and what each one does when things go wrong.</p>
+
+    <div class="life" aria-label="Product lifecycle">
+      <div class="end"><span><b>Producer</b>has a new product</span></div>
+      <div class="zone f1">
+        <div class="label">F1 · once per product</div>
+        <h3>Product Listing and Validation</h3>
+        <p>Submit, validate, fix if needed, verify any organic claim, publish.</p>
+        <div class="meta"><span class="pill">Box: Manage Product Listings</span><span class="pill">Ends: published</span></div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="zone f2">
+        <div class="label">F2 · again and again while listed</div>
+        <h3>Inventory and Seasonal Availability</h3>
+        <p>Every stock or season change re-decides whether customers can order it.</p>
+        <div class="triggers">
+          <div class="trig"><span>T1</span><span>Producer updates stock or season dates</span></div>
+          <div class="trig"><span>T2</span><span>An order reduces stock (from Use Case 2)</span></div>
+          <div class="trig"><span>T3</span><span>Daily check: a season starts or ends today</span></div>
+        </div>
+        <div class="meta"><span class="pill">Box: Manage Inventory and Seasonal Availability</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="trace-h">
+    <header>
+      <div class="eyebrow">Traceability</div>
+      <h2 id="trace-h">Every sentence of Use Case 1, and where it lands</h2>
+      <p class="muted">Pick a sentence from the use case to light up the steps that deliver it. The small numbers on each step show which sentences it covers.</p>
+    </header>
+    <div class="tracerbar">
+      <button class="btn" type="button" id="clearTrace">Show everything</button>
+      <button class="btn" type="button" id="showAdded" aria-pressed="false">What we added beyond the use case</button>
+      <span class="verdict" id="traceVerdict">10 of 10 sentences covered.</span>
+    </div>
+    <div class="tracer" id="tracer">
+      <div>
+        <h3>Use Case 1 says</h3>
+        <div class="sentences" id="sentences"></div>
+      </div>
+      <div class="steps" id="f1steps"><h3><span class="tag f1">F1</span> Listing and validation</h3></div>
+      <div class="steps" id="f2steps"><h3><span class="tag f2">F2</span> Inventory and availability</h3></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="explore-h">
+    <header>
+      <div class="eyebrow">Scenarios</div>
+      <h2 id="explore-h">What happens if…</h2>
+      <p class="muted">Change the situation and watch the route through each functionality change. These are the scenarios worth demonstrating in Sprint 3.</p>
+    </header>
+    <div class="explorers">
+      <div class="card">
+        <h3><span class="tag f1">F1</span> A producer lists a product</h3>
+        <div class="controls">
+          <div class="ctl"><span class="lab">The product details are…</span>
+            <div class="seg" data-key="data">
+              <button type="button" data-v="valid">Correct first time</button>
+              <button type="button" data-v="fixed">Wrong, then fixed</button>
+              <button type="button" data-v="abandoned">Wrong, never fixed</button>
+            </div></div>
+          <div class="ctl"><span class="lab">Organic claimed?</span>
+            <div class="seg" data-key="organic">
+              <button type="button" data-v="no">No</button>
+              <button type="button" data-v="yes">Yes</button>
+            </div></div>
+          <div class="ctl"><span class="lab">The certification service says…</span>
+            <div class="seg" data-key="cert">
+              <button type="button" data-v="valid">Valid</button>
+              <button type="button" data-v="invalid">Invalid</button>
+              <button type="button" data-v="down-ok">Down, admin approves</button>
+              <button type="button" data-v="down-no">Down, admin rejects</button>
+            </div></div>
+        </div>
+        <ol class="path" id="f1path"></ol>
+        <div class="outcome" id="f1out"></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag f2">F2</span> The availability decision</h3>
+        <p class="muted" style="font-size:15px">The one rule both functionalities share. It becomes a DMN decision table in Camunda.</p>
+        <div class="controls">
+          <div class="ctl"><span class="lab">Try a situation</span>
+            <div class="seg" id="presets">
+              <button type="button" data-p="soldout">Sells out</button>
+              <button type="button" data-p="restockIn">Restocked in season</button>
+              <button type="button" data-p="restockOut">Restocked after season</button>
+              <button type="button" data-p="early">Before season</button>
+              <button type="button" data-p="negative">Bad stock value</button>
+            </div></div>
+          <div class="inputs">
+            <div class="ctl"><label for="qty">Stock</label><input id="qty" type="number" step="1" value="40"></div>
+            <div class="ctl"><label for="from">Season from</label><input id="from" type="date" value="2026-06-01"></div>
+            <div class="ctl"><label for="to">Season to</label><input id="to" type="date" value="2026-11-30"></div>
+          </div>
+          <div class="inputs">
+            <div class="ctl"><label for="today">Today</label><input id="today" type="date" value="2026-10-27"></div>
+          </div>
+        </div>
+        <div class="outcome" id="f2out"></div>
+        <div class="tablewrap">
+          <table class="rules" id="rules">
+            <thead><tr><th>If</th><th>Status</th><th>Orders</th></tr></thead>
+            <tbody>
+              <tr data-r="invalid"><td>Stock is below zero</td><td>Rejected</td><td>Back to the producer to correct</td></tr>
+              <tr data-r="early"><td>Today is before the season starts</td><td>Not yet in season</td><td>Closed</td></tr>
+              <tr data-r="late"><td>Today is after the season ends</td><td>Out of season</td><td>Closed</td></tr>
+              <tr data-r="zero"><td>In season and stock is 0</td><td>Out of stock</td><td>Closed</td></tr>
+              <tr data-r="ok"><td>In season and stock above 0</td><td>Available</td><td>Open</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:14px;margin-top:10px">Rows are checked top to bottom; the first match wins. That's why restocking after the season ends still leaves the product closed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="crit-h">
+    <header>
+      <div class="eyebrow">Why these two</div>
+      <h2 id="crit-h">Both tick every box the brief sets for a major functionality</h2>
+    </header>
+    <div class="tablewrap">
+      <table class="matrix">
+        <thead><tr><th>Brief criterion</th><th><span class="tag f1">F1</span></th><th><span class="tag f2">F2</span></th></tr></thead>
+        <tbody>
+          <tr><td>User interaction</td><td><span class="tick">✓</span>Product form, correction form, admin review</td><td><span class="tick">✓</span>Stock and season update form</td></tr>
+          <tr><td>Automated processing</td><td><span class="tick">✓</span>Validation, publishing, notification</td><td><span class="tick">✓</span>Stock update, status change, daily check</td></tr>
+          <tr><td>Business decisions</td><td><span class="tick">✓</span>Valid? Organic? Certificate OK?</td><td><span class="tick">✓</span>Availability rules</td></tr>
+          <tr><td>Service interaction</td><td><span class="tick">✓</span>Certification service (simulated)</td><td><span class="tick">✓</span>Stock-change messages from orders</td></tr>
+          <tr><td>Data processing</td><td><span class="tick">✓</span>All the product fields</td><td><span class="tick">✓</span>Quantity, season dates, status</td></tr>
+          <tr><td>Exception paths</td><td><span class="tick">✓</span>Invalid data, failed certificate, service down, abandoned listing</td><td><span class="tick">✓</span>Invalid stock value, sold out, out of season</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:12px">Producer registration was considered and rejected: it's mostly a form, with few decisions, no external service and few exception paths.</p>
+  </section>
+
+  <section class="twocol">
+    <div class="card scope">
+      <div class="eyebrow">Scope</div>
+      <h3 style="margin-top:6px">In</h3>
+      <ul>
+        <li>Submission, validation and correction</li>
+        <li>Organic certificate check, with manual review as a fallback</li>
+        <li>Publishing and producer notifications</li>
+        <li>Stock and season updates</li>
+        <li>Availability rules and the daily season check</li>
+      </ul>
+    </div>
+    <div class="card scope">
+      <div class="eyebrow">Scope</div>
+      <h3 style="margin-top:6px">Out</h3>
+      <ul>
+        <li>Producer registration: we assume an account exists</li>
+        <li>A real certification API: simulated, as the use case allows</li>
+        <li>Checkout and payment (Use Case 2): F2 only receives a stock change from it, which is our hook into Task 2</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="road-h">
+    <header>
+      <div class="eyebrow">Where they go next</div>
+      <h2 id="road-h">From two boxes to two running processes</h2>
+    </header>
+    <div class="road">
+      <div class="now"><span class="when">Sprint 1 · 29 Oct</span><b>Identified and scoped</b><p>Two boxes on the strategic map, justified against the brief.</p></div>
+      <div><span class="when">Sprint 2 · 2 Nov</span><b>Modelled in detail</b><p>An operational BPMN for each, drawn by the group, and the first parts running in Camunda with Forms.</p></div>
+      <div><span class="when">Sprint 3 · 23 Nov</span><b>Fully automated</b><p>Forms, the decision table, the simulated certification service and every exception path, demonstrated live.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="quote">“F1 gets a product onto the marketplace safely, and F2 keeps it accurate afterwards. Between them, every sentence of Use Case 1 is covered.”</p>
+  </section>
+
+  <footer>Explains the functionalities scoped in docs/requirements/PROPOSED-FUNCTIONALITIES.md. A study and presentation aid, not a process model: the group's operational BPMN is drawn separately in Camunda Modeler. Prepared with AI assistance, declared in our README.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const SENT = [
+    "A registered producer wants to list a new product on the marketplace.",
+    "The producer submits the required product information: name, description, category, price, available quantity, availability period, farm origin, harvest date, allergen details, organic certification and best-before date.",
+    "The system validates the submitted information.",
+    "If mandatory information is missing or invalid, the producer is asked to correct the details.",
+    "If organic certification is claimed, it is checked using an external or simulated verification service.",
+    "Once validated, the product is published and becomes available to customers.",
+    "The producer can later update the product quantity and seasonal availability.",
+    "When stock reaches zero, the product automatically becomes unavailable for new orders.",
+    "If stock is replenished and the product is still within its seasonal availability period, it can become available again.",
+    "The flow should consider what happens if the verification service is unavailable or validation fails."
+  ];
+  const STEPS = {
+    f1: [
+      { id: "a1", who: "Producer", t: "Fill in the product form", d: "Every field from the use case, plus certificate details if claiming organic.", s: [1, 2] },
+      { id: "a2", who: "System", t: "Validate the details", d: "Missing fields? Impossible values, like a negative price or best-before before harvest?", s: [3] },
+      { id: "a3", who: "Producer", t: "Correct and resubmit", d: "A correction form shows what's wrong. Loops until valid.", s: [4, 10], exc: true },
+      { id: "a4", who: "System", t: "Archive if never corrected", d: "After 7 days with no reply, the listing is archived.", s: [], exc: true, added: true },
+      { id: "a5", who: "System", t: "Organic claimed?", d: "If not, skip straight to publishing.", s: [5] },
+      { id: "a6", who: "Cert service", t: "Verify the certificate", d: "Simulated outside service returns valid or invalid. Invalid goes back to the producer.", s: [5] },
+      { id: "a7", who: "Admin", t: "Manual review if the service is down", d: "An admin task replaces the failed call, so the process doesn't crash.", s: [10], exc: true, added: true },
+      { id: "a8", who: "System", t: "Decide availability", d: "Uses F2's rule, so a new product goes live with the right status.", s: [6] },
+      { id: "a9", who: "System", t: "Publish and notify the producer", d: "The product is live; the producer is told.", s: [6] }
+    ],
+    f2: [
+      { id: "b1", who: "Trigger T1 · Producer", t: "Producer updates stock or season", d: "The stock and season form.", s: [7], trig: true },
+      { id: "b2", who: "Trigger T2 · Message", t: "An order reduces stock", d: "A stock-change message from Use Case 2's ordering process.", s: [8], trig: true, added: true },
+      { id: "b3", who: "Trigger T3 · Timer", t: "Daily season check", d: "Finds products whose season starts or ends today.", s: [9], trig: true, added: true },
+      { id: "b4", who: "System", t: "Apply the change", d: "A value below zero goes back to the producer to correct.", s: [7] , exc: true },
+      { id: "b5", who: "System", t: "Run the availability decision", d: "Not yet in season, out of season, out of stock, or available.", s: [8, 9] },
+      { id: "b6", who: "System", t: "Open or close to new orders", d: "Only if the status actually changed.", s: [8, 9] },
+      { id: "b7", who: "System", t: "Tell the producer why", d: "For example: sold out, or back on sale.", s: [] , added: true }
+    ]
+  };
+
+  // ----- Tracer -----
+  const sentEl = document.getElementById("sentences");
+  const tracer = document.getElementById("tracer");
+  const verdict = document.getElementById("traceVerdict");
+  let active = null;
+  SENT.forEach(function (s, i) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "sent"; b.setAttribute("aria-pressed", "false"); b.dataset.i = i + 1;
+    b.innerHTML = "<span class='n'>UC" + (i + 1) + "</span><span>" + s + "</span>";
+    b.onclick = function () { trace(active === i + 1 ? null : i + 1); };
+    sentEl.appendChild(b);
+  });
+  function stepHTML(st) {
+    const refs = st.s.map(function (n) { return "<span class='tag uc'>UC" + n + "</span>"; }).join("") + (st.added ? "<span class='tag added'>Added by us</span>" : "");
+    return "<div class='who'>" + st.who + "</div><div class='t'>" + st.t + "</div><div class='d'>" + st.d + "</div>" + (refs ? "<div class='refs'>" + refs + "</div>" : "");
+  }
+  ["f1", "f2"].forEach(function (k) {
+    const col = document.getElementById(k + "steps");
+    STEPS[k].forEach(function (st) {
+      const d = document.createElement("div");
+      d.className = "step" + (st.trig ? " trigger" : "") + (st.exc ? " exc" : "") + (st.added ? " isadded" : "");
+      d.dataset.s = st.s.join(",");
+      d.innerHTML = stepHTML(st);
+      col.appendChild(d);
+    });
+  });
+  const addedBtn = document.getElementById("showAdded");
+  function trace(n) {
+    active = n;
+    tracer.classList.remove("showadded"); addedBtn.setAttribute("aria-pressed", "false");
+    sentEl.querySelectorAll(".sent").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.i === n)); });
+    tracer.classList.toggle("tracing", !!n);
+    let hits = 0;
+    tracer.querySelectorAll(".step").forEach(function (s) {
+      const on = !!n && s.dataset.s.split(",").indexOf(String(n)) > -1;
+      s.classList.toggle("on", on); if (on) hits++;
+    });
+    if (!n) { verdict.textContent = "10 of 10 sentences covered."; return; }
+    const f1 = tracer.querySelectorAll("#f1steps .step.on").length, f2 = tracer.querySelectorAll("#f2steps .step.on").length;
+    verdict.textContent = "UC" + n + " is delivered by " + hits + " step" + (hits === 1 ? "" : "s") + " in " + (f1 && f2 ? "F1 and F2" : f1 ? "F1" : "F2") + ".";
+  }
+  document.getElementById("clearTrace").onclick = function () { trace(null); };
+  addedBtn.onclick = function () {
+    const on = addedBtn.getAttribute("aria-pressed") !== "true";
+    trace(null);
+    addedBtn.setAttribute("aria-pressed", String(on));
+    tracer.classList.toggle("showadded", on);
+    verdict.textContent = on ? tracer.querySelectorAll(".step.isadded").length + " additions, each answering part of the use case or the brief." : "10 of 10 sentences covered.";
+  };
+
+  // ----- F1 explorer -----
+  const f1 = { data: "valid", organic: "yes", cert: "valid" };
+  const pathEl = document.getElementById("f1path"), f1out = document.getElementById("f1out");
+  function li(text, who, cls) { return "<li class='" + (cls || "") + "'><span>" + text + "<span class='who'>" + who + "</span></span></li>"; }
+  function renderF1() {
+    document.querySelectorAll(".seg[data-key]").forEach(function (seg) {
+      const key = seg.dataset.key;
+      seg.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(f1[key] === b.dataset.v));
+        b.disabled = (key === "cert" && (f1.organic === "no" || f1.data === "abandoned")) || (key === "organic" && f1.data === "abandoned");
+      });
+    });
+    let h = li("Producer fills in the product form", "Producer");
+    let end;
+    h += li("System validates the details", "System");
+    if (f1.data !== "valid") {
+      h += li("Something's missing or impossible, so validation fails", "System", "exc");
+      h += li("Producer gets a correction form showing what's wrong", "Producer", "exc");
+      if (f1.data === "abandoned") {
+        h += li("7 days pass with no reply", "Timer", "exc");
+        h += li("Listing is archived", "System", "bad");
+        end = { cls: "closed", text: "Listing abandoned", note: "The correction loop can't run forever, so a timer ends it." };
+        pathEl.innerHTML = h; f1out.innerHTML = outcome(end); return;
+      }
+      h += li("Producer fixes it and resubmits; validation passes", "Producer", "ok");
+    }
+    if (f1.organic === "no") {
+      h += li("Not claimed as organic, so the certificate check is skipped", "System");
+    } else {
+      h += li("Organic is claimed, so ask the certification service", "System → Cert service");
+      if (f1.cert === "valid") h += li("Certificate is valid", "Cert service", "ok");
+      if (f1.cert === "invalid") {
+        h += li("Certificate is invalid", "Cert service", "exc");
+        h += li("Back to the producer to fix the certificate or drop the organic claim, then checked again", "Producer", "exc");
+      }
+      if (f1.cert === "down-ok" || f1.cert === "down-no") {
+        h += li("Service doesn't respond; an error is caught instead of crashing", "System", "exc");
+        h += li("Admin gets a task to check the certificate by hand", "Admin", "exc");
+        if (f1.cert === "down-ok") h += li("Admin approves the certificate", "Admin", "ok");
+        else {
+          h += li("Admin rejects it, so it goes back to the producer to fix", "Producer", "exc");
+        }
+      }
+    }
+    h += li("Availability decided with F2's rule", "System");
+    h += li("Product published", "System", "ok");
+    h += li("Producer notified that it's live", "System", "ok");
+    end = { cls: "good", text: "Product published", note: f1.data === "valid" && (f1.organic === "no" || f1.cert === "valid") ? "The happy path: no exceptions needed." : "Published after handling an exception: this is the kind of route to demo." };
+    pathEl.innerHTML = h; f1out.innerHTML = outcome(end);
+  }
+  function outcome(e) { return "<span class='status " + e.cls + "'>" + e.text + "</span><span class='muted' style='font-size:14px'>" + e.note + "</span>"; }
+  document.querySelectorAll(".seg[data-key]").forEach(function (seg) {
+    seg.querySelectorAll("button").forEach(function (b) { b.onclick = function () { f1[seg.dataset.key] = b.dataset.v; renderF1(); }; });
+  });
+  renderF1();
+
+  // ----- F2 decision -----
+  const qty = document.getElementById("qty"), from = document.getElementById("from"), to = document.getElementById("to"), today = document.getElementById("today");
+  const f2out = document.getElementById("f2out");
+  const PRESETS = {
+    soldout: { q: 0, f: "2026-06-01", t: "2026-11-30", d: "2026-10-27" },
+    restockIn: { q: 40, f: "2026-06-01", t: "2026-11-30", d: "2026-10-27" },
+    restockOut: { q: 40, f: "2026-06-01", t: "2026-09-30", d: "2026-10-27" },
+    early: { q: 40, f: "2026-12-01", t: "2027-02-28", d: "2026-10-27" },
+    negative: { q: -5, f: "2026-06-01", t: "2026-11-30", d: "2026-10-27" }
+  };
+  const RESULT = {
+    invalid: { cls: "wait", text: "Rejected", note: "Stock can't be below zero. The producer is asked to correct it." },
+    early: { cls: "closed", text: "Not yet in season", note: "Listed, but closed to orders until the season starts. The daily check will open it." },
+    late: { cls: "closed", text: "Out of season", note: "Closed to orders. Restocking doesn't help until next season's dates are set." },
+    zero: { cls: "closed", text: "Out of stock", note: "Sold out, so it closes automatically, exactly as Use Case 1 asks." },
+    ok: { cls: "good", text: "Available", note: "In season with stock, so it's open to new orders." }
+  };
+  function decide() {
+    const q = Number(qty.value), d = today.value, f = from.value, t = to.value;
+    if (qty.value === "" || !d || !f || !t) { f2out.innerHTML = "<span class='muted'>Fill in all four values to see the decision.</span>"; return; }
+    let r;
+    if (q < 0) r = "invalid";
+    else if (d < f) r = "early";
+    else if (d > t) r = "late";
+    else if (q === 0) r = "zero";
+    else r = "ok";
+    f2out.innerHTML = outcome(RESULT[r]);
+    document.querySelectorAll("#rules tbody tr").forEach(function (tr) { tr.classList.toggle("fire", tr.dataset.r === r); });
+    let match = null;
+    Object.keys(PRESETS).forEach(function (k) { const p = PRESETS[k]; if (p.q === q && p.f === f && p.t === t && p.d === d) match = k; });
+    document.querySelectorAll("#presets button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.p === match)); });
+  }
+  [qty, from, to, today].forEach(function (i) { i.addEventListener("input", decide); });
+  document.querySelectorAll("#presets button").forEach(function (b) {
+    b.onclick = function () { const p = PRESETS[b.dataset.p]; qty.value = p.q; from.value = p.f; to.value = p.t; today.value = p.d; decide(); };
+  });
+  decide();
+})();
+</script>
+</body>
+</html>
