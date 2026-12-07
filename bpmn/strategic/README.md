@@ -1,7 +1,5 @@
 # Strategic BPMN Model
 
-**Responsible Group Member:** Noyo Acogo Emami
-
 ![BRFN Strategic BPMN – Sprint 3](BRFN-Strategic-BPMN-Sprint3.png)
 
 ## Overview
