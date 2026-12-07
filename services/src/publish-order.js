@@ -30,14 +30,14 @@ async function main() {
   // Message start events don't correlate, but Camunda still needs a key;
   // the order ID keeps each published order unique.
   await zeebe.publishMessage({
-    name: 'stock-reduced',
+    name: 'g14-stock-reduced',
     correlationKey: orderId,
     timeToLive: 0,
     variables: { productId, quantitySold, orderId }
   });
 
   console.log(
-    `[order] published stock-reduced: ${orderId}, ` +
+    `[order] published g14-stock-reduced: ${orderId}, ` +
     `${quantitySold} x ${productId}`
   );
 

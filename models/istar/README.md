@@ -27,8 +27,8 @@ The Sprint 2 model had a separate **Marketplace Admin** actor. Module feedback p
 |---|---|
 | Manual organic certification decision | F1a user task *Review certificate manually* (form `manual-cert-review`) |
 | Stock discrepancy reconciliation | F2 user task *Reconcile stock discrepancy* (form `stock-reconciliation`) |
-| Flagged listings / listings restricted pending review | F2 service task *Flag product for admin review* (`flag-product-review`) |
-| Traceable product and certification records | F1a service task *Record verification outcome* (`record-verification-audit`) |
+| Flagged listings / listings restricted pending review | F2 service task *Flag product for admin review* (`g14-flag-product-review`) |
+| Traceable product and certification records | F1a service task *Record verification outcome* (`g14-record-verification-audit`) |
 
 In the operational BPMN this work sits in an admin lane **inside the BRFN Marketplace pool**. That makes it a role within the platform, which is consistent with the merge.
 

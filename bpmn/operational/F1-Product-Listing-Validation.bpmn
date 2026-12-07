@@ -1,45 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="4c2418b" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="ea0e7cd" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:collaboration id="Collaboration_158plq9">
-    <bpmn:participant id="Participant_1jkmfz3" name="BRFN MARKETPLACE" processRef="product-listing-validation" />
+    <bpmn:participant id="Participant_1jkmfz3" name="BRF MARKETPLACE" processRef="product-listing-validation" />
     <bpmn:participant id="Participant_0b8kx68" name="Notification service (Simulated email)" />
     <bpmn:participant id="Participant_13osq3z" name="Certification Body Service (Simulated)" />
     <bpmn:messageFlow id="Flow_0ol99dq" name="product live email" sourceRef="Activity_1esilwy" targetRef="Participant_0b8kx68" />
-    <bpmn:messageFlow id="Flow_02b82cm" name="archived email" sourceRef="Activity_02g0055" targetRef="Participant_0b8kx68" />
+    <bpmn:messageFlow id="Flow_02b82cm" name="archirved email" sourceRef="Activity_02g0055" targetRef="Participant_0b8kx68" />
     <bpmn:messageFlow id="Flow_1q4ny98" name="reminder email" sourceRef="Activity_198g1oa" targetRef="Participant_0b8kx68" />
     <bpmn:messageFlow id="Flow_0axe7lt" name="certificate check" sourceRef="Activity_18qrftv" targetRef="Participant_13osq3z" />
     <bpmn:messageFlow id="Flow_1mb7w3q" name="result" sourceRef="Participant_13osq3z" targetRef="Activity_18qrftv" />
   </bpmn:collaboration>
   <bpmn:process id="product-listing-validation" name="F1 Product Listing and Validation" isExecutable="true">
-    <bpmn:laneSet id="LaneSet_F1">
-      <bpmn:lane id="Lane_F1_Producer" name="Producer">
-        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_1xdcg91</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_0wrf2n8</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_11kps77</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Event_19rhqoz</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Event_1x5wg90</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_F1_Platform" name="Marketplace Platform (automated)">
-        <bpmn:flowNodeRef>Gateway_0142b0o</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_1l6ky9a</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_0yhdxwm</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_1cl6vtd</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_0l4m87i</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_18qrftv</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_0cfjbfd</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_1m8sl8u</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_0g7rtsa</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_176vrjt</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_1esilwy</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Event_0ohe3n7</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Event_0yjsa9q</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_02g0055</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Event_0j2aug0</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_198g1oa</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_1lfx2rk</bpmn:flowNodeRef>
-      </bpmn:lane>
-    </bpmn:laneSet>
     <bpmn:startEvent id="StartEvent_1" name="Producer wants to list a new product">
       <bpmn:outgoing>Flow_0asjfc2</bpmn:outgoing>
     </bpmn:startEvent>
@@ -59,14 +30,14 @@
     </bpmn:exclusiveGateway>
     <bpmn:serviceTask id="Activity_1l6ky9a" name="Save draft listing">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="save-draft-listing" />
+        <zeebe:taskDefinition type="g14-save-draft-listing" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0h7s43j</bpmn:incoming>
       <bpmn:outgoing>Flow_1qd3mga</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:serviceTask id="Activity_0yhdxwm" name="Validate product details">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="validate-product" />
+        <zeebe:taskDefinition type="g14-validate-product" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1qd3mga</bpmn:incoming>
       <bpmn:outgoing>Flow_05nwzo9</bpmn:outgoing>
@@ -107,14 +78,14 @@
     </bpmn:businessRuleTask>
     <bpmn:serviceTask id="Activity_176vrjt" name="Publish product listing">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="publish-product" retries="3" />
+        <zeebe:taskDefinition type="g14-publish-product" retries="3" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0vkgbhm</bpmn:incoming>
       <bpmn:outgoing>Flow_1rdlt90</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:sendTask id="Activity_1esilwy" name="Notify producer product live">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="notify-producer" />
+        <zeebe:taskDefinition type="g14-notify-producer" />
         <zeebe:taskHeaders>
           <zeebe:header key="template" value="PRODUCT_LIVE" />
         </zeebe:taskHeaders>
@@ -128,9 +99,9 @@
     <bpmn:endEvent id="Event_0yjsa9q" name="Listing Archived">
       <bpmn:incoming>Flow_0tdn5wb</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sendTask id="Activity_02g0055" name="Notify producer listing archived">
+    <bpmn:sendTask id="Activity_02g0055" name="Notify producer listing archieved">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="notify-producer" />
+        <zeebe:taskDefinition type="g14-notify-producer" />
         <zeebe:taskHeaders>
           <zeebe:header key="template" value="LISTING_ARCHIVED" />
         </zeebe:taskHeaders>
@@ -143,7 +114,7 @@
     </bpmn:endEvent>
     <bpmn:sendTask id="Activity_198g1oa" name="Send correction reminder">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="notify-producer" />
+        <zeebe:taskDefinition type="g14-notify-producer" />
         <zeebe:taskHeaders>
           <zeebe:header key="template" value="CORRECTION_REMINDER" />
         </zeebe:taskHeaders>
@@ -160,14 +131,13 @@
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="product-correction" />
-        <zeebe:assignmentDefinition candidateGroups="producers" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_13ku4d2</bpmn:incoming>
       <bpmn:outgoing>Flow_11qr8io</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="Activity_1lfx2rk" name="Archive draft listing">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="archive-listing" />
+        <zeebe:taskDefinition type="g14-archive-listing" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1brgpwm</bpmn:incoming>
       <bpmn:outgoing>Flow_05vrc9s</bpmn:outgoing>
@@ -218,14 +188,6 @@
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_158plq9">
       <bpmndi:BPMNShape id="Participant_1jkmfz3_di" bpmnElement="Participant_1jkmfz3" isHorizontal="true">
         <dc:Bounds x="150" y="210" width="2290" height="760" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_F1_Producer_di" bpmnElement="Lane_F1_Producer" isHorizontal="true">
-        <dc:Bounds x="180" y="210" width="2260" height="230" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_F1_Platform_di" bpmnElement="Lane_F1_Platform" isHorizontal="true">
-        <dc:Bounds x="180" y="440" width="2260" height="530" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">

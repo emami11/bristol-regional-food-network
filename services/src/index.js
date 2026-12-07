@@ -90,10 +90,28 @@ if (
 const zeebe = new Camunda8().getZeebeGrpcApiClient();
 
 // --------------------------------------------------
+// Job type prefix
+// --------------------------------------------------
+// The Camunda cluster is shared by every group on the module. If another
+// group's workers subscribe to the same job type (e.g. validate-product),
+// Camunda hands each job to whichever worker asks first, so our jobs can be
+// completed by someone else's code. Prefixing every job type with our group
+// number keeps our jobs for our workers. The BPMN task definitions use the
+// same prefix (e.g. g14-validate-product).
+const JOB_PREFIX = process.env.JOB_TYPE_PREFIX ?? 'g14-';
+
+function createWorker(options) {
+  return zeebe.createWorker({
+    ...options,
+    taskType: JOB_PREFIX + options.taskType
+  });
+}
+
+// --------------------------------------------------
 // F1: Validate product details
 // --------------------------------------------------
 
-zeebe.createWorker({
+createWorker({
   taskType: 'validate-product',
 
   taskHandler: (job) => {
@@ -109,7 +127,7 @@ zeebe.createWorker({
 
 const verifyCertificate = makeVerifyCertificateHandler();
 
-zeebe.createWorker({
+createWorker({
   taskType: 'verify-certificate',
 
   // Allow extra time for certification service retries.
@@ -128,7 +146,7 @@ zeebe.createWorker({
 // F1: Save draft listing
 // --------------------------------------------------
 
-zeebe.createWorker({
+createWorker({
   taskType: 'save-draft-listing',
 
   taskHandler: (job) => {
@@ -142,7 +160,7 @@ zeebe.createWorker({
 // F1: Publish product listing
 // --------------------------------------------------
 
-zeebe.createWorker({
+createWorker({
   taskType: 'publish-product',
 
   taskHandler: (job) => {
@@ -165,7 +183,7 @@ const archiveJobTypes = [
 ];
 
 for (const taskType of archiveJobTypes) {
-  zeebe.createWorker({
+  createWorker({
     taskType,
 
     taskHandler: (job) => {
@@ -180,7 +198,7 @@ for (const taskType of archiveJobTypes) {
 // F2: Load product listing
 // --------------------------------------------------
 
-zeebe.createWorker({
+createWorker({
   taskType: 'load-product',
 
   taskHandler: (job) => {
@@ -194,7 +212,7 @@ zeebe.createWorker({
 // F2: Find seasonal changes
 // --------------------------------------------------
 
-zeebe.createWorker({
+createWorker({
   taskType: 'find-season-changes',
 
   taskHandler: (job) => {
@@ -208,7 +226,7 @@ zeebe.createWorker({
 // F2a: Save stock and seasonal dates
 // --------------------------------------------------
 
-zeebe.createWorker({
+createWorker({
   taskType: 'save-stock-season',
 
   taskHandler: (job) => {
@@ -222,7 +240,7 @@ zeebe.createWorker({
 // F2a: Open or close product to new orders
 // --------------------------------------------------
 
-zeebe.createWorker({
+createWorker({
   taskType: 'set-order-availability',
 
   taskHandler: (job) => {
@@ -236,7 +254,7 @@ zeebe.createWorker({
 // F2a: Notify producer of availability changes
 // --------------------------------------------------
 
-zeebe.createWorker({
+createWorker({
   taskType: 'notify-producer',
 
   taskHandler: (job) => {
@@ -250,7 +268,7 @@ zeebe.createWorker({
 // F1a: Record certificate verification outcome
 // --------------------------------------------------
 
-zeebe.createWorker({
+createWorker({
   taskType: 'record-verification-audit',
 
   taskHandler: (job) => {
@@ -264,7 +282,7 @@ zeebe.createWorker({
 // F2: Flag product for admin review
 // --------------------------------------------------
 
-zeebe.createWorker({
+createWorker({
   taskType: 'flag-product-review',
 
   taskHandler: (job) => {
@@ -301,7 +319,7 @@ console.log('----------------------------------------');
 console.log('Registered job types:');
 
 for (const taskType of registeredJobTypes) {
-  console.log(`  - ${taskType}`);
+  console.log(`  - ${JOB_PREFIX}${taskType}`);
 }
 
 console.log('----------------------------------------');

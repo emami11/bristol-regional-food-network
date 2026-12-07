@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="4c2418b" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="ea0e7cd" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:collaboration id="Collaboration_1ehxtiy">
     <bpmn:participant id="Participant_1b53i80" name="BRFN Marketplace" processRef="verify-organic-certification" />
     <bpmn:participant id="Participant_04djeof" name="Certification Body Service (simulated)" />
@@ -8,19 +8,17 @@
   </bpmn:collaboration>
   <bpmn:process id="verify-organic-certification" name="F1a Verify Organic Certification (called by F1)" isExecutable="true">
     <bpmn:laneSet id="LaneSet_0x24u5q">
-      <bpmn:lane id="Lane_1syhugd" name="Marketplace Admin">
-        <bpmn:flowNodeRef>Activity_09xhkux</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_1uh642s" name="Marketplace Platform (automated)">
+      <bpmn:lane id="Lane_1uh642s" name="Marketplace platform">
         <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_1msfq8m</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0z1uj0f</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_1c1822y</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_01mdby5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_09xhkux</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_0x1atzi</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="StartEvent_1" name="Certificate check requested">
+    <bpmn:startEvent id="StartEvent_1" name="Cerificate check requested">
       <bpmn:outgoing>Flow_0jyzpcd</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:endEvent id="Event_1msfq8m" name="verification complete">
@@ -28,7 +26,7 @@
     </bpmn:endEvent>
     <bpmn:serviceTask id="Activity_0z1uj0f" name="Record verification outcome">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="record-verification-audit" retries="3" />
+        <zeebe:taskDefinition type="g14-record-verification-audit" retries="3" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0cmthjr</bpmn:incoming>
       <bpmn:outgoing>Flow_12mq51g</bpmn:outgoing>
@@ -40,11 +38,12 @@
     </bpmn:exclusiveGateway>
     <bpmn:serviceTask id="Activity_01mdby5" name="Request certificate verification">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="verify-certificate" />
+        <zeebe:taskDefinition type="g14-verify-certificate" />
         <zeebe:ioMapping>
           <zeebe:output source="=&#34;AUTOMATIC&#34;" target="verificationMethod" />
           <zeebe:output source="=certVerified" target="certVerified" />
           <zeebe:output source="=certReason" target="certReason" />
+          <zeebe:output source="=certStatus" target="certStatus" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0jyzpcd</bpmn:incoming>
@@ -82,11 +81,7 @@
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_1uh642s_di" bpmnElement="Lane_1uh642s" isHorizontal="true">
-        <dc:Bounds x="180" y="210" width="940" height="230" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_1syhugd_di" bpmnElement="Lane_1syhugd" isHorizontal="true">
-        <dc:Bounds x="180" y="440" width="940" height="180" />
+        <dc:Bounds x="180" y="210" width="940" height="410" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
