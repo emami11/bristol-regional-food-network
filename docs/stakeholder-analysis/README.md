@@ -2,33 +2,41 @@
 
 **Responsible Group Member:** Ayobamidele Esho (Ayo)
 
+**Updated:** Sprint 3, to match the revised i* SD and SR models
+
 ## Overview
 
-This analysis identifies the main stakeholders in the Bristol Regional Food Network (BRFN), their roles, goals and needs. It supports Use Case 1: Producer Product Listing and Inventory Management.
+This analysis identifies the main stakeholders in the Bristol Regional Food Network (BRFN), their roles, goals and needs, and how they are represented in our models. It covers Use Case 1: producer product listing, inventory and seasonal availability, and organic certification.
 
-## Key Stakeholders
+Some stakeholder groups share a single actor, while others fall outside the selected use-case scope. The table and modelling decisions below explain this grouping. Related role descriptions are in the [Actor Analysis](../actor-analysis.md).
 
-| Stakeholder / Actor | Role | Main Goal | Main Needs |
-|---|---|---|---|
-| Local food producers | List products and update stock. | Publish valid products and maintain accurate availability. | Simple updates, clear feedback and accurate stock records. |
-| Individual customers | Browse and purchase local food. | Find suitable, available products. | Clear prices, product origin, allergen information and accurate availability. |
-| Restaurants and cafés | Purchase ingredients for their businesses. | Source suitable local ingredients reliably. | Reliable availability and straightforward ordering. |
-| Community organisations | Purchase food for community needs. | Obtain suitable food for their groups. | Dietary and allergen information and dependable availability. |
-| Marketplace administrators | Oversee listings and resolve issues. | Support compliant listings and resolve exceptions. | Accurate records, verification results and clear review policies. |
-| Payment service provider | Process payments and return outcomes. | Process valid payment requests reliably. | Correct transaction information and clear payment instructions. |
-| Certification verification service | Check organic certification claims. | Provide accurate verification results. | Complete certification details and clear verification requests. |
-| Marketplace Platform | Validate listings and manage availability. | Publish valid products and display current availability. | Complete product details, stock updates and external-service results. |
+## 1. Stakeholders and how they are modelled
 
-The Marketplace Platform is a technical actor included to explain automated responsibilities. Payment is wider marketplace context and remains outside the two selected Task 1 functionalities.
+| Stakeholder | Role | Main goal | Main needs | Modelled as |
+|---|---|---|---|---|
+| Local food producers | List products, supply certification evidence, update stock and seasons | Publish valid listings and keep availability accurate | Simple updates, clear validation feedback, listing status and secure handling of their data | **Food Producer** actor |
+| Individual customers | Browse and buy local food | Find suitable, available products | Accurate product details, allergen information, trustworthy organic claims and current availability | **Customer** actor |
+| Restaurants and cafés | Buy ingredients for their businesses | Source local ingredients reliably | Reliable availability and accurate product details | **Customer** actor for the shared information needs in this use case |
+| Community organisations | Buy food for their groups | Obtain suitable food for their members | Allergen and dietary information and dependable availability | **Customer** actor for the shared information needs in this use case |
+| Marketplace administrators | Review exceptional certification and stock cases, including flagged listings | Keep listings compliant and records accurate | Flagged evidence, verification records and a manageable review workload | Internal role of **Marketplace Platform**, represented through human user tasks in the BPMN |
+| Marketplace Platform (BRFN staff and software) | Validate, publish and notify; maintain availability and handle exceptions | Publish valid listings and show current availability | Complete product details, stock updates, verification results and applicable human review outcomes | **Marketplace Platform** actor |
+| Organic certification verification service | Check organic certificate information and return results | Return accurate verification results | Complete certification requests and evidence | **Organic Certification Verification Service** actor |
+| Payment service provider | Process payments and producer settlements in the wider marketplace | Process valid payment requests | Correct transaction information | Outside this SD/SR; included in the strategic BPMN context under *Manage Payments and Producer Settlements* |
 
-## Stakeholder Dependencies
+The certification service represents an external service role; the prototype uses a simulated service for certificate checks.
 
-Producers depend on the Platform for validation, publication and feedback. The Platform depends on producers for accurate product details and stock updates. All three buyer groups depend on the Platform for reliable product information and availability.
+### Modelling decisions
 
-The Platform depends on the Certification Verification Service for check results, while the service needs complete verification requests. Administrators need issue records from the Platform. Where manual review applies, the Platform relies on administrators to review unresolved verification cases.
+- **Four actors.** The SD and SR use Food Producer, Marketplace Platform, Customer and Organic Certification Verification Service.
+- **Admin inside Marketplace Platform.** Following module feedback, this model uses one marketplace organisational boundary covering its staff and software. Admin remains a stakeholder role with distinct responsibilities. The SR includes the human tasks *Review certificate manually* and *Reconcile stock discrepancy*, alongside automated work such as *Flag product for admin review* and *Record verification outcome*. Administrative work is performed through human user tasks inside the marketplace process; it does not require a separate Admin actor or an Admin lane.
+- **One Customer actor.** Individual customers, restaurants and cafés, and community organisations share the relevant information and availability needs in this use case. One actor avoids repeating those dependencies while retaining the stakeholder groups in this analysis.
+- **Payments outside the selected scope.** Payment processing is outside the selected F1/F2 scope and is therefore excluded from this SD/SR. Wider ordering and checkout activity can still trigger inventory updates.
 
-In the wider marketplace, the Platform relies on the Payment Service for transaction outcomes, while the Payment Service needs valid payment requests.
+## 2. Stakeholder dependencies
 
-## How This Supports Our Project
+- Producers need validation feedback, an easy listing process, status updates, secure data handling and accurate stock and availability. The marketplace needs complete product information, applicable certification details, stock and seasonal updates, and corrections when details are invalid.
+- All three buyer groups need accurate product details, allergen information, trustworthy organic claims and current availability.
+- The marketplace relies on the certification service for checks, results and timely responses. The service needs complete requests and evidence.
+- Within the marketplace, administrators need flagged evidence and verification records to review exceptional cases. Manual certificate review applies when the automated path is unavailable or inconclusive and the fallback is used; stock reconciliation handles exceptional inventory cases.
 
-This analysis supports the strategic BPMN model, the **SD model** showing dependencies between actors, and the **SR model** explaining their goals, tasks, resources and desired qualities.
+The external actor dependencies are represented as **D1–D17** in the [SD model](../../models/istar/README.md). Administrative evidence, records and review responsibilities are represented internally within Marketplace Platform in the [SR model](../../models/istar/ayo/pistar/README.md). The operational BPMN describes the task order and exception paths.

@@ -1,15 +1,14 @@
-# BRFN Strategic Rationale Model
+# i* Strategic Rationale (SR) Model
 
-**Responsible Member:** Ayobamidele Esho (Ayo)
+**Bristol Regional Food Network (BRFN) · Group 14 · Use Case 1: Producer Product Listing and Inventory Management**
 
-The Strategic Rationale (SR) model explains the goals and dependencies behind BRFN's product listing and inventory management. Registered Producers submit product details and update stock and seasonal availability. The Marketplace Platform checks this information and publishes valid listings, supported by the Certification Verification Service when organic certification needs checking. Customers rely on accurate product information to make informed purchasing decisions, while the Marketplace Admin uses listing records to review compliance.
+The SR explains why the four actors need the SD's dependencies and how their internal goals, tasks, resources and qualities support product listing and inventory management. **Marketplace Platform includes both software and administrative staff**, so manual review and stock reconciliation sit inside its boundary.
 
-The model connects these goals to the tasks, information and qualities needed to achieve them. It highlights a trade-off: validation helps make listings trustworthy, but checks can delay publication. These needs inform the F1 BPMN for product listing and validation and the F2 BPMN for stock and seasonal availability.
+The model retains all 17 external SD dependencies. Validation supports trustworthy organic claims and ease of listing, while potentially delaying publication. The operational BPMN expands the work into executable processes and exception paths.
 
-- [Main piStar model](pistar/BRFN-Ayo-SR-Core.txt)
-- [View the simplified diagram](pistar/BRFN-Ayo-SR-Core.png)
-- [Loading instructions and verification](pistar/README.md)
+- [Read the SR explanation and opening instructions](pistar/README.md)
+- [Editable piStar model](pistar/BRFN-Ayo-SR-Core.txt)
+- [PNG diagram](pistar/BRFN-Ayo-SR-Core.png)
+- [Zoomable SVG](pistar/BRFN-Ayo-SR-Core.svg)
 
-Download the main `.txt` file and open it in piStar using **File → Load Model**.
-
-The three buyer groups are represented by one Customer actor. Payments belong to the wider marketplace context. Dependencies still need alignment with the group's SD model and group review.
+The three buyer groups share the Customer actor for this use case. Payment processing remains wider marketplace context, outside the selected F1/F2 scope.
