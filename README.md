@@ -84,6 +84,8 @@ All members contribute to group discussions, modelling reviews and project decis
 
 - **Moses Bororio:** the service-task code and tests, the forms' field lists and decision rules, the traceability, testing, LESP and Task 2 readiness documents were drafted with AI assistance (Claude), then reviewed and tested by the group. The F1, F1a, F2 and F2a BPMN models were built in Camunda Web Modeler; the final exports were checked against the workers and corrected with AI assistance.
 
+- **Noyo Emami:** AI assistance (Claude) was used to learn Camunda and to guide the execution and testing of the F1, F1a, F2 and F2a models. All test runs, the model fixes in Web Modeler and the decisions were carried out by Noyo. Claude also wrote the `g14-` job-type code change and the first drafts of the F1/F2 testing documents and the i* SD README; these were checked and edited by the group against the live Camunda runs.
+
 ## Tools
 
 Camunda 8 (Web Modeler, Operate, Tasklist), BPMN 2.0, DMN, Camunda Forms, Node.js, piStar, GitHub and GitHub Projects.
