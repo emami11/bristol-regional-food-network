@@ -1,6 +1,6 @@
 # Strategic BPMN Model
 
-![BRFN Strategic BPMN – Sprint 3](FINAL STRATEGIC BPMN SPRINT 3.png)
+![BRFN Strategic BPMN – Sprint 3](BRFN-Strategic-BPMN-Sprint3.png)
 
 ## Overview
 
