@@ -123,7 +123,7 @@ When we compared the final Web Modeler exports with the workers, we found and fi
 | `npm run order -- <productId> <quantity>` | Sends the `stock-reduced` message, standing in for the Use Case 2 order process |
 | *Publish product listing* (F1) adds the product to the F2 catalogue | A product listed in F1 can now be restocked and sold in F2 |
 
-The automated tests now number **49**, all passing.
+The automated tests now number **50**, all passing.
 
 ### Tests to repeat with the final models
 

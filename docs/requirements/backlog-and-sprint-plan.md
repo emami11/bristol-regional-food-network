@@ -256,7 +256,7 @@ Detailed results and instance IDs remain in the [F1/F1a testing document](../../
 - F1/F1a alternative and exception paths remain unverified in live execution.
 - F2/F2a final-version regression tests and live F1–F2 handover remain outstanding.
 - Full-duration F1 timers and restored F2 daily schedule require execution confirmation.
-- Test documentation reports inconsistent totals (49 and 50); confirm the latest run.
+- ~~Test documentation reports inconsistent totals (49 and 50)~~ Resolved 7 December: all documents now say 50 automated tests.
 - Contribution matrix requires group agreement and signatures.
 - GitHub issues #35–#39 remain open pending evidence review.
 

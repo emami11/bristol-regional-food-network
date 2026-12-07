@@ -45,7 +45,7 @@ This project follows an Agile approach across three sprints.
    ```powershell
    cd services
    npm install
-   npm test            # 49 tests should pass
+   npm test            # 50 tests should pass
    npm run mock        # terminal 1: simulated certification service
    npm run workers     # terminal 2: job workers
    ```
