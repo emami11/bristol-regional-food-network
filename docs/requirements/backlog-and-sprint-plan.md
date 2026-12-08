@@ -54,7 +54,7 @@ The objective of Sprint 1 was to have a basic understanding of BRFN’s business
 | Business analysis and enterprise processes | Xavier Ajike | Completed |
 | Stakeholder analysis | Ayobamidele Esho | Completed |
 | Proposed functionalities and use-case scope | Moses Bororio | Completed |
-| Strategic BPMN model | Noyo Acogo Emami | Completed |
+| Strategic BPMN model | Noyo,Elvis | Completed |
 | Initial requirements | Moses Bororio/Group | Completed |
 | Backlog and sprint planning | Elvis Uchendi | Completed |
 | Group review and meeting minutes | Whole group | Completed |
