@@ -39,7 +39,7 @@ The demo shows each Sprint 3 criterion live, in the order a product moves throug
 ### Run A – F1 with organic certification (F1-02)
 1. Web Modeler → F1 → **Run** (no variables).
 2. Tasklist → newest *Submit product details* → **Assign to me** → paste the run A data → tick organic → **Complete task**.
-3. **Point at the workers terminal:** `save-draft-listing` → `validate-product` → `verify-certificate` → `record-verification-audit` → `publish-product` → `notify-producer … PRODUCT_LIVE … (LST-000n)`. **Write down the LST number.**
+3. **Point at the workers terminal:** `g14-save-draft-listing` → `g14-validate-product` → `g14-verify-certificate` → `g14-record-verification-audit` → `g14-publish-product` → `notify-producer … PRODUCT_LIVE … (LST-000n)`. **Write down the LST number.**
 4. Operate → the instance → highlighted path to **Product Published**. Variables: `isValid` true, `certVerified` true, `verificationMethod` "AUTOMATIC", `availability` AVAILABLE.
 5. *Called Instances → View All* → open **F1a** → its path.
 
@@ -119,7 +119,7 @@ Use the date pickers: Tasklist shows dates as month/day/year. The form itself bl
 | End-to-end execution of both processes | Runs A and C |
 | Camunda Forms and user interaction | Runs A, B, D (submission, correction, reconciliation) |
 | Service tasks and automated business logic | Workers terminal in every run; decision table in runs A and C |
-| Service, interface and process integration | F1 → F1a, F1 → F2 (same product), F2 → F2a, `stock-reduced` message |
+| Service, interface and process integration | F1 → F1a, F1 → F2 (same product), F2 → F2a, `g14-stock-reduced` message |
 | Process variables and data flow | Operate variables in runs A and C |
 | Alternative and exception flows | Runs B and D, the archive instance, run E |
 | Users, components and external services | Producer and administrator in Tasklist, workers, certification service |

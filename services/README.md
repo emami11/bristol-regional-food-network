@@ -5,8 +5,8 @@ Job workers and a simulated organic certification service for F1 (Product Listin
 | Part | File | What it does |
 |---|---|---|
 | Rules | `src/rules/productRules.js` | F1 validation rules and how certificate answers are read (no Camunda code) |
-| Check workers | `src/workers/handlers.js` | `validate-product` and `verify-certificate` |
-| Listing workers | `src/workers/listingWorkers.js` | `save-draft-listing`, `publish-product`, `archieve-listing` |
+| Check workers | `src/workers/handlers.js` | `g14-validate-product` and `g14-verify-certificate` |
+| Listing workers | `src/workers/listingWorkers.js` | `g14-save-draft-listing`, `g14-publish-product`, `g14-archieve-listing` |
 | Listing store | `src/store/listings.js` | Simulated in-memory store of listings (DRAFT, PUBLISHED, ARCHIVED); replaced by a database in Task 2 |
 | F2/F2a workers | `src/workers/loadProduct.js`, `findSeasonChanges.js`, `saveStockSeason.js`, `setOrderAvailability.js`, `flagProductReview.js`, `productStore.js` | F2 and F2a job types, with a simulated product store |
 | Shared workers | `src/workers/notifyProducer.js`, `recordVerificationAudit.js` | Simulated notifications (F1, F2a) and the certification audit (F1a) |
@@ -43,37 +43,39 @@ Never commit `.env`; it holds your client secret. It's in `.gitignore`.
 
 ### Job types
 
+Every job type, and the `g14-stock-reduced` message, starts with our group prefix `g14-`. The Camunda cluster is shared by all groups on the module; without the prefix, another group's worker subscribed to the same job type (e.g. `validate-product`) could take and complete our jobs. The workers add the prefix in `src/index.js` (`JOB_TYPE_PREFIX`, default `g14-`), and the BPMN task definitions use the same names.
+
 | Job type | Model element | Reads | Writes |
 |---|---|---|---|
-| `save-draft-listing` | F1 *Save draft listing* | the submission form fields, `listingId` on a resubmission | `listingId`, `listingStatus` = `DRAFT` |
-| `validate-product` | F1 *Validate product details* | the submission form fields | `isValid`, `validationErrors` (list of messages), `validationFields` |
-| `verify-certificate` | F1a *Request certificate verification* | `organicClaimed`, `certNumber`, `certBody` | `certVerified`, `certReason`, `certStatus`, `certCheckedAt` |
-| `publish-product` | F1 *Publish product listing* | `listingId`, `availability` (from the DMN) | `listingStatus` = `PUBLISHED`, `productId`, `availabilityStatus`, `ordersOpen`, `publishedAt` |
-| `archieve-listing` | F1 *Archive draft listing* | `listingId` | `listingStatus` = `ARCHIVED`, `archivedAt` |
-| `load-product` | F2 *Load product listing* | `productId` | product fields, `quantity` |
-| `find-season-changes` | F2 *Find season changes due today* | the product store | `productsToCheck`, `seasonalCheckCount` |
-| `save-stock-season` | F2a *Save stock and season dates* | `productId`, `quantity`, `seasonStart`, `seasonEnd` | the saved `quantity` and season dates |
-| `set-order-availability` | F2a *Open or close to new orders* | `productId`, `availability` | `ordersOpen`, `updatedStatus` |
-| `notify-producer` | F1 *Notify producer product live*, *Send correction reminder*, *Notify producer listing archieved*; F2a *Notify producer of new status* | task header `template`, `listingId` (F1) or `productId` + `availability` (F2a) | `notificationTemplate`, `notificationMessage` (simulated, no email sent) |
-| `record-verification-audit` | F1a *Record verification outcome* | `certVerified`, `certReason`, `verificationMethod` | `auditRecorded`, `certStatus` |
-| `flag-product-review` | F2 *Flag product for admin review* (after *Bad stock record* catches `INVALID_STOCK` from F2a) | `product.productId` (multi-instance element) or `productId` | `flaggedForReview`, `flaggedProductId`, `reviewReason`, `flaggedAt`; the stored product gets `ordersOpen` = false |
+| `g14-save-draft-listing` | F1 *Save draft listing* | the submission form fields, `listingId` on a resubmission | `listingId`, `listingStatus` = `DRAFT` |
+| `g14-validate-product` | F1 *Validate product details* | the submission form fields | `isValid`, `validationErrors` (list of messages), `validationFields` |
+| `g14-verify-certificate` | F1a *Request certificate verification* | `organicClaimed`, `certNumber`, `certBody` | `certVerified`, `certReason`, `certStatus`, `certCheckedAt` |
+| `g14-publish-product` | F1 *Publish product listing* | `listingId`, `availability` (from the DMN) | `listingStatus` = `PUBLISHED`, `productId`, `availabilityStatus`, `ordersOpen`, `publishedAt` |
+| `g14-archieve-listing` | F1 *Archive draft listing* | `listingId` | `listingStatus` = `ARCHIVED`, `archivedAt` |
+| `g14-load-product` | F2 *Load product listing* | `productId` | product fields, `quantity` |
+| `g14-find-season-changes` | F2 *Find season changes due today* | the product store | `productsToCheck`, `seasonalCheckCount` |
+| `g14-save-stock-season` | F2a *Save stock and season dates* | `productId`, `quantity`, `seasonStart`, `seasonEnd` | the saved `quantity` and season dates |
+| `g14-set-order-availability` | F2a *Open or close to new orders* | `productId`, `availability` | `ordersOpen`, `updatedStatus` |
+| `g14-notify-producer` | F1 *Notify producer product live*, *Send correction reminder*, *Notify producer listing archieved*; F2a *Notify producer of new status* | task header `template`, `listingId` (F1) or `productId` + `availability` (F2a) | `notificationTemplate`, `notificationMessage` (simulated, no email sent) |
+| `g14-record-verification-audit` | F1a *Record verification outcome* | `certVerified`, `certReason`, `verificationMethod` | `auditRecorded`, `certStatus` |
+| `g14-flag-product-review` | F2 *Flag product for admin review* (after *Bad stock record* catches `INVALID_STOCK` from F2a) | `product.productId` (multi-instance element) or `productId` | `flaggedForReview`, `flaggedProductId`, `reviewReason`, `flaggedAt`; the stored product gets `ordersOpen` = false |
 
-`archive-listing` is also registered, so correcting the spelling in the model doesn't break anything.
+`g14-archive-listing` is also registered, so correcting the spelling in the model doesn't break anything.
 
-`notify-producer` templates: `PRODUCT_LIVE`, `CORRECTION_REMINDER`, `LISTING_ARCHIVED` (F1) and `STATUS_CHANGED` (F2a). Without a `template` header, F1 messages are chosen from `listingStatus`.
+`g14-notify-producer` templates: `PRODUCT_LIVE`, `CORRECTION_REMINDER`, `LISTING_ARCHIVED` (F1) and `STATUS_CHANGED` (F2a). Without a `template` header, F1 messages are chosen from `listingStatus`.
 
 ### Errors
 
 | Error code | Thrown by | Caught by |
 |---|---|---|
-| `CERT_SERVICE_UNAVAILABLE` | `verify-certificate`, after 3 failed attempts | F1a *Service Unavailable* → *Review certificate manually* |
-| `INVALID_STOCK` | F2a error end event (negative stock) | F2 *Reconcile stock discrepancy* (T1/T2) or *Bad stock record* → `flag-product-review` (T3) |
+| `CERT_SERVICE_UNAVAILABLE` | `g14-verify-certificate`, after 3 failed attempts | F1a *Service Unavailable* → *Review certificate manually* |
+| `INVALID_STOCK` | F2a error end event (negative stock) | F2 *Reconcile stock discrepancy* (T1/T2) or *Bad stock record* → `g14-flag-product-review` (T3) |
 
 ### Form field keys
 
-`validate-product` reads the keys of `camunda/forms/product-submission.form`: `productName`, `description`, `category`, `price`, `unit`, `quantity`, `seasonStart`, `seasonEnd`, `farmOrigin`, `farmPostcode`, `harvestDate`, `bestBefore`, `containsAllergens`, `allergens`, `organicClaimed`, `certBody`, `certNumber`, `certExpiry`. The correction form shows `validationErrors` and `certReason`.
+`g14-validate-product` reads the keys of `camunda/forms/product-submission.form`: `productName`, `description`, `category`, `price`, `unit`, `quantity`, `seasonStart`, `seasonEnd`, `farmOrigin`, `farmPostcode`, `harvestDate`, `bestBefore`, `containsAllergens`, `allergens`, `organicClaimed`, `certBody`, `certNumber`, `certExpiry`. The correction form shows `validationErrors` and `certReason`.
 
-## Validation rules (`validate-product`)
+## Validation rules (`g14-validate-product`)
 
 All problems are reported at once, so the producer can fix everything in one go.
 
@@ -94,7 +96,7 @@ npm run order -- BRFN-DEMO-001 5     # stock 25 -> 20, stays AVAILABLE
 npm run order -- BRFN-DEMO-001 40    # stock below zero -> INVALID_STOCK -> Reconcile stock discrepancy
 ```
 
-This publishes the `stock-reduced` message (`productId`, `quantitySold`, `orderId`) that the Use Case 2 order process would send. F2's message start event catches it.
+This publishes the `g14-stock-reduced` message (`productId`, `quantitySold`, `orderId`) that the Use Case 2 order process would send. F2's message start event catches it.
 
 ## Test the outage path
 

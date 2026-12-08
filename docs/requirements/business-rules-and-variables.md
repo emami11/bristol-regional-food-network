@@ -7,7 +7,7 @@ This document lists every business rule in Use Case 1 and every process variable
 | Layer | What it does | Example |
 |---|---|---|
 | Camunda form | First check while the user types: required fields, minimum values, hiding fields that don't apply | `price` must be at least 0.01; certificate fields hidden unless `organicClaimed` is ticked |
-| Job worker | The authoritative rule set, run by a service task. Returns every problem at once | `validate-product` checks every BR-V rule in section 2 and returns `validationErrors` |
+| Job worker | The authoritative rule set, run by a service task. Returns every problem at once | `g14-validate-product` checks every BR-V rule in section 2 and returns `validationErrors` |
 | Gateway condition | Routes the process on a variable set earlier | *Details valid* follows `isValid` |
 | Decision table (DMN) | One readable table for the availability decision, used by F1 and F2a | `availability-status`, hit policy FIRST |
 | Timer and error events | Deadlines and exception paths | 3-day reminder, 7-day archive, `CERT_SERVICE_UNAVAILABLE`, `INVALID_STOCK` |
@@ -16,7 +16,7 @@ Form checks can be bypassed (for example when a process is started through the A
 
 ## 2. Business rules
 
-### Product validation (F1 *Validate product details*, job type `validate-product`)
+### Product validation (F1 *Validate product details*, job type `g14-validate-product`)
 
 | ID | Rule | Field(s) | Message shown to the producer |
 |---|---|---|---|
@@ -42,24 +42,24 @@ Form checks can be bypassed (for example when a process is started through the A
 | ID | Rule | Where | Outcome |
 |---|---|---|---|
 | BR-C1 | Certification is only checked when organic is claimed | F1 gateway *organic claimed* (`organicClaimed = true`) | Non-organic products skip F1a |
-| BR-C2 | The certificate must exist on the certification body's register | `verify-certificate` | Not found: `certVerified` = false |
-| BR-C3 | A revoked certificate is rejected | `verify-certificate` | `certVerified` = false, reason names the body |
-| BR-C4 | An expired certificate is rejected | `verify-certificate` | `certVerified` = false, reason gives the expiry date |
-| BR-C5 | The certificate must belong to the body the producer chose | `verify-certificate` | `certVerified` = false (body mismatch) |
-| BR-C6 | If the service doesn't answer after 3 attempts (3 s timeout, 1 s apart), a person decides | `verify-certificate` throws `CERT_SERVICE_UNAVAILABLE`; F1a *Service Unavailable* → *Review certificate manually* | Administrator approves or rejects with a reason |
-| BR-C7 | Every verification outcome is recorded with its method (AUTOMATIC or MANUAL) | `record-verification-audit` | Audit entry; `certStatus` set |
+| BR-C2 | The certificate must exist on the certification body's register | `g14-verify-certificate` | Not found: `certVerified` = false |
+| BR-C3 | A revoked certificate is rejected | `g14-verify-certificate` | `certVerified` = false, reason names the body |
+| BR-C4 | An expired certificate is rejected | `g14-verify-certificate` | `certVerified` = false, reason gives the expiry date |
+| BR-C5 | The certificate must belong to the body the producer chose | `g14-verify-certificate` | `certVerified` = false (body mismatch) |
+| BR-C6 | If the service doesn't answer after 3 attempts (3 s timeout, 1 s apart), a person decides | `g14-verify-certificate` throws `CERT_SERVICE_UNAVAILABLE`; F1a *Service Unavailable* → *Review certificate manually* | Administrator approves or rejects with a reason |
+| BR-C7 | Every verification outcome is recorded with its method (AUTOMATIC or MANUAL) | `g14-record-verification-audit` | Audit entry; `certStatus` set |
 | BR-C8 | A failed certificate sends the listing back for correction, with the reason shown | F1 *certificate verified* default (No) | *Correct product details* shows `certReason` |
 
 ### Listing lifecycle (F1)
 
 | ID | Rule | Where | Outcome |
 |---|---|---|---|
-| BR-L1 | Every submission is saved as a draft before it is validated; corrections update the same listing | `save-draft-listing` | `listingId` stays the same across corrections |
+| BR-L1 | Every submission is saved as a draft before it is validated; corrections update the same listing | `g14-save-draft-listing` | `listingId` stays the same across corrections |
 | BR-L2 | A listing is only published once it is valid (and its certificate verified, if organic) | F1 gateways *Details valid*, *certificate verified* | *Publish product listing* |
 | BR-L3 | After 3 days without a correction, the producer is reminded and the task stays open | Non-interrupting timer *3 days without correction* (`P3D`; `PT2M` for the demo) | *Send correction reminder* |
 | BR-L4 | After 7 days without a correction, the draft is archived, not deleted | Interrupting timer *7 days without correction* (`P7D`; `PT5M` for the demo) | *Archive draft listing* → *Notify producer listing archived* |
-| BR-L5 | A published product joins the catalogue F2 maintains | `publish-product` | `productId` = `listingId` |
-| BR-L6 | The producer is told the outcome at each stage | `notify-producer` with template `PRODUCT_LIVE`, `CORRECTION_REMINDER` or `LISTING_ARCHIVED` | Simulated email |
+| BR-L5 | A published product joins the catalogue F2 maintains | `g14-publish-product` | `productId` = `listingId` |
+| BR-L6 | The producer is told the outcome at each stage | `g14-notify-producer` with template `PRODUCT_LIVE`, `CORRECTION_REMINDER` or `LISTING_ARCHIVED` | Simulated email |
 
 ### Availability (decision table `availability-status`, hit policy FIRST)
 
@@ -85,8 +85,8 @@ Used by F1 *Determine initial availability* and F2a *Decide availability status*
 | BR-S4 | Every change is re-evaluated by the decision table before it is saved | F2a *Decide availability status* | `availability` |
 | BR-S5 | Negative stock is never saved; it raises `INVALID_STOCK` | F2a *Stock Value Valid?* → error end *Invalid stock value* | T1/T2: *Reconcile stock discrepancy* (administrator). T3: *Flag product for admin review* |
 | BR-S6 | A reconciled stock level must be 0 or more and comes with a note | Form `stock-reconciliation` | Re-evaluated by F2a |
-| BR-S7 | The daily check only re-evaluates products whose stored status no longer matches their stock and dates | `find-season-changes` | `productsToCheck` |
-| BR-S8 | A flagged product is closed to orders until an administrator reviews it | `flag-product-review` | `ordersOpen` = false |
+| BR-S7 | The daily check only re-evaluates products whose stored status no longer matches their stock and dates | `g14-find-season-changes` | `productsToCheck` |
+| BR-S8 | A flagged product is closed to orders until an administrator reviews it | `g14-flag-product-review` | `ordersOpen` = false |
 | BR-S9 | Orders are only opened or closed, and the producer only notified, when the status actually changes | F2a gateway *Status changed?* (`availability.status != currentStatus`) | *Open or close to new orders* → *Notify producer of new status* (`STATUS_CHANGED`) |
 
 ## 3. Gateway conditions
@@ -112,26 +112,26 @@ Dates are strings in the form `YYYY-MM-DD`.
 
 | Variable | Type | Set by | Used by |
 |---|---|---|---|
-| `productName`, `description` | string | Form `product-submission` (and `product-correction`) | `validate-product`, `save-draft-listing`, notifications |
-| `category`, `unit` | string (from a list) | Form | `validate-product` |
-| `price` | number | Form | `validate-product` |
-| `quantity` | whole number | Form | `validate-product`, decision table, `publish-product` |
-| `seasonStart`, `seasonEnd` | date | Form | `validate-product`, decision table |
-| `farmOrigin`, `farmPostcode` | string | Form | `validate-product`; `farmOrigin` shown on `manual-cert-review` |
-| `harvestDate`, `bestBefore` | date | Form | `validate-product` |
-| `containsAllergens` | `"yes"` / `"no"` | Form | `validate-product`; hides the allergen checklist |
-| `allergens` | list of strings | Form (only when allergens are present) | `validate-product` |
-| `organicClaimed` | boolean | Form | `validate-product`, gateway *organic claimed* |
-| `certBody`, `certNumber`, `certExpiry` | string, string, date | Form (only when organic) | `validate-product`, F1a |
-| `listingId`, `listingStatus` | string | `save-draft-listing` (`DRAFT`), `publish-product` (`PUBLISHED`), `archive-listing` (`ARCHIVED`) | Later tasks and notifications |
-| `isValid` | boolean | `validate-product` | Gateway *Details valid* |
-| `validationErrors` | list of strings | `validate-product` | Form `product-correction` |
-| `validationFields` | list of strings | `validate-product` | Which fields failed (for Task 2 screens) |
+| `productName`, `description` | string | Form `product-submission` (and `product-correction`) | `g14-validate-product`, `g14-save-draft-listing`, notifications |
+| `category`, `unit` | string (from a list) | Form | `g14-validate-product` |
+| `price` | number | Form | `g14-validate-product` |
+| `quantity` | whole number | Form | `g14-validate-product`, decision table, `g14-publish-product` |
+| `seasonStart`, `seasonEnd` | date | Form | `g14-validate-product`, decision table |
+| `farmOrigin`, `farmPostcode` | string | Form | `g14-validate-product`; `farmOrigin` shown on `manual-cert-review` |
+| `harvestDate`, `bestBefore` | date | Form | `g14-validate-product` |
+| `containsAllergens` | `"yes"` / `"no"` | Form | `g14-validate-product`; hides the allergen checklist |
+| `allergens` | list of strings | Form (only when allergens are present) | `g14-validate-product` |
+| `organicClaimed` | boolean | Form | `g14-validate-product`, gateway *organic claimed* |
+| `certBody`, `certNumber`, `certExpiry` | string, string, date | Form (only when organic) | `g14-validate-product`, F1a |
+| `listingId`, `listingStatus` | string | `g14-save-draft-listing` (`DRAFT`), `g14-publish-product` (`PUBLISHED`), `g14-archive-listing` (`ARCHIVED`) | Later tasks and notifications |
+| `isValid` | boolean | `g14-validate-product` | Gateway *Details valid* |
+| `validationErrors` | list of strings | `g14-validate-product` | Form `product-correction` |
+| `validationFields` | list of strings | `g14-validate-product` | Which fields failed (for Task 2 screens) |
 | `certVerified`, `certReason`, `verificationMethod` | boolean, string, string | F1a (returned to F1) | Gateway *certificate verified*; `certReason` shown on the correction form |
-| `availability` | `{status, ordersOpen}` | Decision *Determine initial availability* | `publish-product` |
-| `productId`, `availabilityStatus`, `ordersOpen`, `publishedAt` | string, string, boolean, timestamp | `publish-product` | F2 (the product catalogue) |
-| `archivedAt` | timestamp | `archive-listing` | Record |
-| `notificationTemplate`, `notificationMessage`, `notificationSent`, `notificationSimulated` | string, string, boolean, boolean | `notify-producer` | Evidence that the producer was told |
+| `availability` | `{status, ordersOpen}` | Decision *Determine initial availability* | `g14-publish-product` |
+| `productId`, `availabilityStatus`, `ordersOpen`, `publishedAt` | string, string, boolean, timestamp | `g14-publish-product` | F2 (the product catalogue) |
+| `archivedAt` | timestamp | `g14-archive-listing` | Record |
+| `notificationTemplate`, `notificationMessage`, `notificationSent`, `notificationSimulated` | string, string, boolean, boolean | `g14-notify-producer` | Evidence that the producer was told |
 
 ### F1a Verify Organic Certification
 
@@ -139,25 +139,25 @@ F1a receives all of F1's variables. Its *Request certificate verification* task 
 
 | Variable | Type | Set by | Used by |
 |---|---|---|---|
-| `certStatus`, `certCheckedAt` | string, timestamp | `verify-certificate` (kept inside the task) | Logs |
+| `certStatus`, `certCheckedAt` | string, timestamp | `g14-verify-certificate` (kept inside the task) | Logs |
 | `certDecision` | `APPROVED` / `REJECTED` | Form `manual-cert-review` | Mapped to `certVerified` |
 | `certNotes` | string | Form `manual-cert-review` | Mapped to `certReason` |
-| `auditRecorded`, `auditRecordedAt`, `certValid`, `certStatus` | boolean, timestamp, boolean, string | `record-verification-audit` | Audit evidence |
+| `auditRecorded`, `auditRecordedAt`, `certValid`, `certStatus` | boolean, timestamp, boolean, string | `g14-record-verification-audit` | Audit evidence |
 
 ### F2 Inventory and Seasonal Availability
 
 | Variable | Type | Set by | Used by |
 |---|---|---|---|
 | `trigger` | `"PRODUCER"` / `"ORDER"` | T1 and T2 start events | Gateway *What triggered the update?* |
-| `productId` | string | T2 message, or the variables when T1 is started; defaults to `BRFN-DEMO-001` | `load-product` |
-| `quantitySold`, `orderId` | number, string | T2 message `stock-reduced` | Script task; `stock-reconciliation` form |
-| `productName`, `currentQuantity`, `currentStatus`, `seasonStart`, `seasonEnd`, `ordersOpen` | string, number, string, date, date, boolean | `load-product` | Forms, script task, F2a |
-| `quantity` | number | `load-product` (current stock), then form `stock-season-update`, the script task, or form `stock-reconciliation` | F2a |
+| `productId` | string | T2 message, or the variables when T1 is started; defaults to `BRFN-DEMO-001` | `g14-load-product` |
+| `quantitySold`, `orderId` | number, string | T2 message `g14-stock-reduced` | Script task; `stock-reconciliation` form |
+| `productName`, `currentQuantity`, `currentStatus`, `seasonStart`, `seasonEnd`, `ordersOpen` | string, number, string, date, date, boolean | `g14-load-product` | Forms, script task, F2a |
+| `quantity` | number | `g14-load-product` (current stock), then form `stock-season-update`, the script task, or form `stock-reconciliation` | F2a |
 | `reconcileNote` | string | Form `stock-reconciliation` | Record of the discrepancy |
-| `productsToCheck` | list of products | `find-season-changes` | Gateway *Any product update*; multi-instance input collection |
-| `checkDate`, `seasonalCheckDate`, `seasonalCheckCount` | date, date, number | `find-season-changes` | Logs |
-| `product` | one product | Multi-instance element of *Re-evaluate each product* | Input mappings to F2a; `flag-product-review` |
-| `flaggedForReview`, `flaggedProductId`, `reviewReason`, `flaggedAt` | boolean, string, string, timestamp | `flag-product-review` | Admin review queue |
+| `productsToCheck` | list of products | `g14-find-season-changes` | Gateway *Any product update*; multi-instance input collection |
+| `checkDate`, `seasonalCheckDate`, `seasonalCheckCount` | date, date, number | `g14-find-season-changes` | Logs |
+| `product` | one product | Multi-instance element of *Re-evaluate each product* | Input mappings to F2a; `g14-flag-product-review` |
+| `flaggedForReview`, `flaggedProductId`, `reviewReason`, `flaggedAt` | boolean, string, string, timestamp | `g14-flag-product-review` | Admin review queue |
 
 ### F2a Evaluate Product Availability
 
@@ -165,16 +165,16 @@ F2a receives `productId`, `quantity`, `seasonStart`, `seasonEnd` and `currentSta
 
 | Variable | Type | Set by | Used by |
 |---|---|---|---|
-| `availability` | `{status, ordersOpen}` | *Decide availability status* | Gateways; `set-order-availability` |
-| `saved` | boolean | `save-stock-season` | Evidence |
-| `orderAvailabilityUpdated`, `updatedStatus` | boolean, string | `set-order-availability` | Notification |
-| `notificationTemplate` … | as in F1 | `notify-producer` (`STATUS_CHANGED`) | Evidence |
+| `availability` | `{status, ordersOpen}` | *Decide availability status* | Gateways; `g14-set-order-availability` |
+| `saved` | boolean | `g14-save-stock-season` | Evidence |
+| `orderAvailabilityUpdated`, `updatedStatus` | boolean, string | `g14-set-order-availability` | Notification |
+| `notificationTemplate` … | as in F1 | `g14-notify-producer` (`STATUS_CHANGED`) | Evidence |
 
 ## 5. Errors and incidents
 
 | Kind | Code or message | Raised by | Handled by |
 |---|---|---|---|
-| BPMN error (business exception) | `CERT_SERVICE_UNAVAILABLE` | `verify-certificate` after 3 failed attempts | F1a error boundary *Service Unavailable* → *Review certificate manually* |
+| BPMN error (business exception) | `CERT_SERVICE_UNAVAILABLE` | `g14-verify-certificate` after 3 failed attempts | F1a error boundary *Service Unavailable* → *Review certificate manually* |
 | BPMN error (business exception) | `INVALID_STOCK` | F2a error end *Invalid stock value* | F2 boundaries *Stock below zero* (→ *Reconcile stock discrepancy*) and *Bad stock record* (→ *Flag product for admin review*) |
 | Incident (data or system problem) | e.g. `Product not found`, `No listing … to publish`, `Invalid availability decision` | Workers, with 0 retries | Shown in Operate for a person to fix and retry |
 
