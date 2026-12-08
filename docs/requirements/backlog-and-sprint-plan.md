@@ -18,40 +18,28 @@ Also, the team should keep project documentation, make records about the partici
 
 Product backlog contains a list of the major components of the task involved in the entire process. The priorities may vary depending on the importance of the items for the final assessment outcomes.
 
-### Sprint 1
-
 | ID | Task | Priority | Sprint | Status |
-|---|---|---|---|---|---|
-| **PB1** | Analyse the BRFN case study and assessment brief | High | Sprint 1 | See sprint tracker |
-| **PB2** | Determine the key business processes | High | Sprint 1 | See sprint tracker |
-| **PB3** | Determine stakeholders and their roles | High | Sprint 1 | See sprint tracker |
-| **PB4** | Identify two critical functionalities | High | Sprint 1 | See sprint tracker |
-| **PB5** | Formulate the strategic BPMN model | High | Sprint 1 | See sprint tracker |
-| **PB6** | Formulate the initial project requirements | High | Sprint 1 | See sprint tracker |
-| **PB7** | Construct the product backlog and sprint plan | High | Sprint 1 | See sprint tracker |
-| **PB8** | Analyse Sprint 1 deliverables | High | Sprint 1 | See sprint tracker |
-
-### Sprint 2
-
-| ID | Task | Priority | Sprint | Status |
-|---|---|---|---|---|---|
-| **PB9** | Generate the i* Strategic Dependency Model | High | Sprint 2 | See sprint tracker |
-| **PB10** | Generate the i* Strategic Rationale Model | High | Sprint 2 | See sprint tracker |
-| **PB11** | Improve the strategic BPMN | High | Sprint 2 | See sprint tracker |
-| **PB12** | Construct the F1 Operational BPMN | High | Sprint 2 | See sprint tracker |
-| **PB13** | Construct the F2 Operational BPMN | High | Sprint 2 | See sprint tracker |
-| **PB14** | Construct traceability between the models | High | Sprint 2 | See sprint tracker |
-| **PB15** | Construct Camunda Forms for F1 and F2 | High | Sprint 2 | See sprint tracker |
-| **PB16** | Construct process variables, gateways and business rules | High | Sprint 2 | See sprint tracker |
-| **PB17** | Start service-task construction and process testing | High | Sprint 2 | See sprint tracker |
-
-### Sprint 3
-
-| ID | Task | Priority | Sprint | Status |
-|---|---|---|---|---|---|
-| **PB18** | Complete Camunda process implementation | High | Sprint 3 | Completed — live integration passed |
-| **PB19** | Perform normal and exceptional process tests | High | Sprint 3 | Completed — documented test scope |
-| **PB20** | Complete final analysis and contribution evidence | High | Sprint 3 | Final verification required |
+| --- | --- | --- | --- | --- |
+| PB1 | Analyse the BRFN case study and assessment brief | High | Sprint 1 | See sprint tracker |
+| PB2 | Determine the key business processes | High | Sprint 1 | See sprint tracker |
+| PB3 | Determine stakeholders and their roles | High | Sprint 1 | See sprint tracker |
+| PB4 | Identify two critical functionalities | High | Sprint 1 | See sprint tracker |
+| PB5 | Formulate the strategic BPMN model | High | Sprint 1 | See sprint tracker |
+| PB6 | Formulate the initial project requirements | High | Sprint 1 | See sprint tracker |
+| PB7 | Construct the product backlog and sprint plan | High | Sprint 1 | See sprint tracker |
+| PB8 | Analyse Sprint 1 deliverables | High | Sprint 1 | See sprint tracker |
+| PB9 | Generate the i* Strategic Dependency Model | High | Sprint 2 | See sprint tracker |
+| PB10 | Generate the i* Strategic Rationale Model | High | Sprint 2 | See sprint tracker |
+| PB11 | Improve the strategic BPMN | High | Sprint 2 | See sprint tracker |
+| PB12 | Construct the F1 Operational BPMN | High | Sprint 2 | See sprint tracker |
+| PB13 | Construct the F2 Operational BPMN | High | Sprint 2 | See sprint tracker |
+| PB14 | Construct traceability between the models | High | Sprint 2 | See sprint tracker |
+| PB15 | Construct Camunda Forms for F1 and F2 | High | Sprint 2 | See sprint tracker |
+| PB16 | Construct process variables, gateways and business rules | High | Sprint 2 | See sprint tracker |
+| PB17 | Start service-task construction and process testing | High | Sprint 2 | See sprint tracker |
+| PB18 | Complete Camunda process implementation | High | Sprint 3 | Completed — live integration passed |
+| PB19 | Perform normal and exceptional process tests | High | Sprint 3 | Completed — documented test scope |
+| PB20 | Complete final analysis and contribution evidence | High | Sprint 3 | Final verification required |
 
 ## 3. Sprint 1
 
