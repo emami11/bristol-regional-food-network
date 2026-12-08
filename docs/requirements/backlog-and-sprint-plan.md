@@ -37,9 +37,9 @@ Product backlog contains a list of the major components of the task involved in 
 | PB15 | Construct Camunda Forms for F1 and F2 | High | Sprint 2 | See sprint tracker |
 | PB16 | Construct process variables, gateways and business rules | High | Sprint 2 | See sprint tracker |
 | PB17 | Start service-task construction and process testing | High | Sprint 2 | See sprint tracker |
-| PB18 | Complete Camunda process implementation | High | Sprint 3 | Implemented; final integration verification outstanding |
-| PB19 | Perform normal and exceptional process tests | High | Sprint 3 | Partially verified |
-| PB20 | Complete final analysis and contribution evidence | High | Sprint 3 | In progress |
+| PB18 | Complete Camunda process implementation | High | Sprint 3 | Completed — live integration passed |
+| PB19 | Perform normal and exceptional process tests | High | Sprint 3 | Completed — documented test scope |
+| PB20 | Complete final analysis and contribution evidence | High | Sprint 3 | Final verification required |
 
 ## 3. Sprint 1
 
@@ -200,7 +200,7 @@ The backlog will continue to be updated in accordance with the completion of rem
 
 ## 9. Current Priorities
 
-Following the 29–30 November implementation updates, the focus is final verification and assessment preparation. Prioritise the outstanding work in Section 10.1 and the actions in Section 12. Completion requires reviewed evidence, not simply the presence of code or models.
+Following the December implementation and modelling updates, the main implementation and documented testing are complete. The focus is final assessment preparation and evidence review.
 
 ## 10. Connection to Future Sprints
 
@@ -223,24 +223,26 @@ Sprint 3 will utilise the results from Sprint 2 to complete, test and evaluate t
 
 ## 10.1 Sprint 3 Task Tracker
 
-**Last reviewed:** 30 November 2026
+**Last reviewed:** 8 December 2026
 
 | Component | Current evidence | Outstanding work | Status |
 |---|---|---|---|
-| Strategic BPMN and i* SD/SR | Models and traceability available | Final consistency review | Review required |
-| F1 Product Listing | Non-organic publication passed on v1; v2 reached correction task | Complete correction and remaining scenarios on final version | Partially verified |
-| F1a Organic Certification | Independent certificate verification successful on v3 | Full parent-to-child publication and manual fallback | Partially verified |
-| F2 Inventory Management | Producer update, order reduction and daily checks demonstrated | Repeat tests on final models | Partially verified |
-| F2a Availability | Availability reevaluation demonstrated | Remaining decision and exception paths | Partially verified |
-| Camunda Forms | Five forms implemented | Correction, manual review and reconciliation tests | Partially verified |
-| Availability DMN | Shared decision implemented | Verify relevant outcomes in final live tests | Implemented |
-| Service workers | Job workers implemented; F1 test document reports 50 passing automated tests | Confirm deployment and reconcile test counts | Implemented |
-| F1–F2 integration | Publication adds product to catalogue; automated handover test exists | Live inventory update of newly published product | Partially verified |
-| Traceability | R1–R15 mapped to models, workers and tests | Final consistency and live evidence review | In progress |
-| LESP | Dedicated document available | Review against final implementation | Documented |
+| Strategic BPMN | Sprint 3 model revised following lecturer feedback; zero Design modelling warnings; final model documented | Final evidence review | Final model documented |
+| i* SD | Marketplace Admin merged into Marketplace Platform; 17 dependencies documented | — | Revised |
+| i* SR | Editable model and image available | Final alignment check | Available |
+| F1 Product Listing | Nine documented scenarios passed, including correction and archival | — | Completed within test scope |
+| F1a Organic Certification | Parent-to-child verification and service outage/manual approval passed | — | Completed within test scope |
+| F2 Inventory Management | Producer updates, order reduction, reconciliation and daily checks demonstrated | — | Completed within test scope |
+| F2a Availability | Availability reevaluation, stock depletion and restocking demonstrated | — | Completed within test scope |
+| Camunda Forms | Five forms implemented; correction, manual review and reconciliation exercised | — | Completed |
+| Availability DMN | Shared decision implemented and relevant outcomes exercised | — | Completed |
+| Service workers | 50 automated tests passed, zero failed (6 December) | — | Completed |
+| F1–F2 integration | F2-07 live order against F1 product LST-0009 passed; stock 20 to 15 | — | Completed |
+| Traceability | R1–R15 mapped to models, workers and tests | Final review | In progress |
+| LESP | Dedicated document available | Final review | Documented |
 | Task 2 readiness | Interfaces and carried-forward actions documented | Group review | Documented |
-| Contribution matrix | Responsibilities recorded | Agree percentages, signatures and dates | In progress |
-| Final demonstration | Execution evidence available | Complete tests and rehearse | In progress |
+| Contribution matrix | Responsibilities recorded | Group confirmation | In progress |
+| Final demonstration | Execution evidence available | Rehearse | In progress |
 
 ### Sprint 3 Progress Evidence
 
@@ -248,19 +250,23 @@ Sprint 3 will utilise the results from Sprint 2 to complete, test and evaluate t
 - `6ccd693` – Persistent F1 listing storage.
 - `04c7c59` – Restored three-day and seven-day correction timers.
 - `544aa1d`, `644cc7b`, `f302da3` – F1/F1a test results, screenshots and documentation.
+- December testing: F1-01 to F1-09 passed; F1-06 manual fallback passed (F1 instance `2251799872045142`, F1a `2251799872045717`).
+- F2-07 live integration passed (F2 `6755399498339822`, F2a `6755399498339856`); F2-04 stock reconciliation and F2-02a/b depletion and restocking passed.
+- F2 daily timer fired at 00:05 on 4–7 December; documented instance `2251799872093318`.
+- Automated testing: 50 passed, zero failed on 6 December.
+- [Sprint 3 strategic BPMN documentation](../../bpmn/strategic/README.md) and [revised i* SD documentation](../../models/istar/README.md) record the modelling changes.
+
+Elvis contributed to the strategic BPMN revision following lecturer feedback, including the order-to-inventory connection, parallel gateway, message start events, label corrections and layout improvements, and corrected the README image reference. He also reviewed the final testing evidence for backlog and progress tracking.
 
 Detailed results and instance IDs remain in the [F1/F1a testing document](../../bpmn/operational/F1-F1a-implementation-and-testing.md) and [F2/F2a testing document](../../bpmn/operational/F2-F2a-implementation-and-testing.md).
 
 ### Sprint 3 Current Blockers and Dependencies
 
-- F1/F1a alternative and exception paths remain unverified in live execution.
-- F2/F2a final-version regression tests and live F1–F2 handover remain outstanding.
-- Full-duration F1 timers and restored F2 daily schedule require execution confirmation.
-- ~~Test documentation reports inconsistent totals (49 and 50)~~ Resolved 7 December: all documents now say 50 automated tests.
-- Contribution matrix requires group agreement and signatures.
-- GitHub issues #35–#39 remain open pending evidence review.
+The previous validation-worker, alternative-path testing, F2 regression, live F1–F2 integration, daily timer and inconsistent automated test count blockers are resolved within the documented test scope.
 
-The previous missing validation-worker blocker is resolved at implementation level. Live execution and final integration verification remain necessary.
+F1 reminder and archive behaviour passed with shortened timers (PT1M and PT2M); the production durations P3D and P7D were restored and redeployed. Full-duration execution is not claimed.
+
+Final group evidence review, contribution agreement and demonstration preparation remain to be confirmed. GitHub issues #35–#39 are not changed by this backlog update.
 
 ### 11 Acceptance criteria for Sprint 3 tasks
 
@@ -279,16 +285,12 @@ Proof might consist of:
 
 | Priority | Action | Expected outcome |
 |---|---|---|
-| High | Complete F1 correction and F1a manual review tests | Verified alternative and exception flows |
-| High | Repeat F2/F2a tests on final models | Final regression evidence |
-| High | Demonstrate live F1–F2 handover | Newly published product managed through F2 |
+| High | Review final model and testing evidence | Accurate assessment record |
+| High | Finalise traceability and contribution evidence | Consistent documentation and group agreement |
 | High | Review issues #35–#39 | Close only when evidence supports completion |
-| High | Finalise traceability and backlog statuses | Accurate verification record |
-| High | Complete contribution matrix | Agreed percentages, signatures and dates |
 | High | Rehearse final demonstration | Members prepared to explain contributions |
-| Medium | Reconcile documentation | Confirm test counts, timers and limitations |
 
-Review progress at the 1 December 2026 stand-up. This update was prepared with ChatGPT assistance using the repository evidence; live tests were not independently rerun.
+Reviewed on 8 December 2026 with ChatGPT assistance using repository evidence. Live tests were not independently rerun.
 
 ## 13. Conclusion
 
