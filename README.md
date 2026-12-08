@@ -60,7 +60,7 @@ The test scenarios and expected results are in [F1-F1a-implementation-and-testin
 | ---------------- | -------------------------------------------------------------------- |
 | Noyo Acogo Emami | Group coordination, meeting records and strategic BPMN modelling     |
 | Xavier Ajike     | Business and actor analysis                                          |
-| Moses Bororio    | Functional requirements, business rules, F1 and F2 operational BPMN and Camunda implementation |
+| Moses Bororio    | Functional requirements, business rules, F1 and F2 operational BPMN  |
 | Ayobamidele Esho | Stakeholder analysis and i\* modelling                               |
 | Elvis Uchendi    | Sprint planning, backlog and progress tracking                       |
 
@@ -79,12 +79,6 @@ All members contribute to group discussions, modelling reviews and project decis
 | Camunda | User task forms and the availability decision table (DMN) | [camunda/forms](camunda/forms), [camunda/dmn](camunda/dmn) |
 | Services | F1 and F1a job workers, the simulated organic certification service, and automated tests | [services](services/README.md) |
 | Traceability and testing | Model traceability, F1 test scenarios, legal/ethical/social/professional review, Task 2 readiness | [model-traceability.md](docs/requirements/model-traceability.md), [F1 testing](bpmn/operational/F1-F1a-implementation-and-testing.md), [LESP](docs/legal-ethical-social-professional.md), [Task 2 readiness](docs/task2-readiness.md) |
-
-## Use of Generative AI
-
-- **Moses Bororio:** the service-task code and tests, the forms' field lists and decision rules, the traceability, testing, LESP and Task 2 readiness documents were drafted with AI assistance (Claude), then reviewed and tested by the group. The F1, F1a, F2 and F2a BPMN models were built in Camunda Web Modeler; the final exports were checked against the workers and corrected with AI assistance.
-
-- **Noyo Emami:** AI assistance (Claude) was used to learn Camunda and to guide the execution and testing of the F1, F1a, F2 and F2a models. All test runs, the model fixes in Web Modeler and the decisions were carried out by Noyo. Claude also wrote the `g14-` job-type code change and the first drafts of the F1/F2 testing documents and the i* SD README; these were checked and edited by the group against the live Camunda runs.
 
 ## Tools
 
