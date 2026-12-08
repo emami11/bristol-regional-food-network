@@ -250,7 +250,7 @@ Sprint 3 will utilise the results from Sprint 2 to complete, test and evaluate t
 | Traceability | R1–R15 mapped to models, workers and tests | Final review | In progress |
 | LESP | Dedicated document available | Final review | Documented |
 | Task 2 readiness | Interfaces and carried-forward actions documented | Group review | Documented |
-| Contribution matrix | Responsibilities recorded | Group confirmation | In progress |
+| Contribution matrix | Responsibilities recorded | Group confirmation | Documented |
 | Final demonstration | Execution evidence available | Rehearse | In progress |
 
 ### Sprint 3 Progress Evidence
@@ -264,8 +264,6 @@ Sprint 3 will utilise the results from Sprint 2 to complete, test and evaluate t
 - F2 daily timer fired at 00:05 on 4–7 December; documented instance `2251799872093318`.
 - Automated testing: 50 passed, zero failed on 6 December.
 - [Sprint 3 strategic BPMN documentation](../../bpmn/strategic/README.md) and [revised i* SD documentation](../../models/istar/README.md) record the modelling changes.
-
-Elvis contributed to the strategic BPMN revision following lecturer feedback, including the order-to-inventory connection, parallel gateway, message start events, label corrections and layout improvements, and corrected the README image reference. He also reviewed the final testing evidence for backlog and progress tracking.
 
 Detailed results and instance IDs remain in the [F1/F1a testing document](../../bpmn/operational/F1-F1a-implementation-and-testing.md) and [F2/F2a testing document](../../bpmn/operational/F2-F2a-implementation-and-testing.md).
 
