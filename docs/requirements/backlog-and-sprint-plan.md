@@ -20,23 +20,23 @@ Product backlog contains a list of the major components of the task involved in 
 
 | ID | Task | Priority | Sprint | Status |
 | --- | --- | --- | --- | --- |
-| PB1 | Analyse the BRFN case study and assessment brief | High | Sprint 1 | See sprint tracker |
-| PB2 | Determine the key business processes | High | Sprint 1 | See sprint tracker |
-| PB3 | Determine stakeholders and their roles | High | Sprint 1 | See sprint tracker |
-| PB4 | Identify two critical functionalities | High | Sprint 1 | See sprint tracker |
-| PB5 | Formulate the strategic BPMN model | High | Sprint 1 | See sprint tracker |
-| PB6 | Formulate the initial project requirements | High | Sprint 1 | See sprint tracker |
-| PB7 | Construct the product backlog and sprint plan | High | Sprint 1 | See sprint tracker |
-| PB8 | Analyse Sprint 1 deliverables | High | Sprint 1 | See sprint tracker |
-| PB9 | Generate the i* Strategic Dependency Model | High | Sprint 2 | See sprint tracker |
-| PB10 | Generate the i* Strategic Rationale Model | High | Sprint 2 | See sprint tracker |
-| PB11 | Improve the strategic BPMN | High | Sprint 2 | See sprint tracker |
-| PB12 | Construct the F1 Operational BPMN | High | Sprint 2 | See sprint tracker |
-| PB13 | Construct the F2 Operational BPMN | High | Sprint 2 | See sprint tracker |
-| PB14 | Construct traceability between the models | High | Sprint 2 | See sprint tracker |
-| PB15 | Construct Camunda Forms for F1 and F2 | High | Sprint 2 | See sprint tracker |
-| PB16 | Construct process variables, gateways and business rules | High | Sprint 2 | See sprint tracker |
-| PB17 | Start service-task construction and process testing | High | Sprint 2 | See sprint tracker |
+| PB1 | Analyse the BRFN case study and assessment brief | High | Sprint 1 | Completed |
+| PB2 | Determine the key business processes | High | Sprint 1 | Completed |
+| PB3 | Determine stakeholders and their roles | High | Sprint 1 | Completed |
+| PB4 | Identify two critical functionalities | High | Sprint 1 | Completed |
+| PB5 | Formulate the strategic BPMN model | High | Sprint 1 | Completed |
+| PB6 | Formulate the initial project requirements | High | Sprint 1 | Completed |
+| PB7 | Construct the product backlog and sprint plan | High | Sprint 1 | Completed |
+| PB8 | Analyse Sprint 1 deliverables | High | Sprint 1 | Completed |
+| PB9 | Generate the i* Strategic Dependency Model | High | Sprint 2 | Completed |
+| PB10 | Generate the i* Strategic Rationale Model | High | Sprint 2 | Completed |
+| PB11 | Improve the strategic BPMN | High | Sprint 2 | Completed |
+| PB12 | Construct the F1 Operational BPMN | High | Sprint 2 | Completed |
+| PB13 | Construct the F2 Operational BPMN | High | Sprint 2 | Completed |
+| PB14 | Construct traceability between the models | High | Sprint 2 | Completed |
+| PB15 | Construct Camunda Forms for F1 and F2 | High | Sprint 2 | Completed |
+| PB16 | Construct process variables, gateways and business rules | High | Sprint 2 | Completed |
+| PB17 | Start service-task construction and process testing | High | Sprint 2 | Completed |
 | PB18 | Complete Camunda process implementation | High | Sprint 3 | Completed — live integration passed |
 | PB19 | Perform normal and exceptional process tests | High | Sprint 3 | Completed — documented test scope |
 | PB20 | Complete final analysis and contribution evidence | High | Sprint 3 | Final verification required |
