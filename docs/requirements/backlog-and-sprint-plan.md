@@ -69,6 +69,7 @@ The team has performed their initial analysis and chosen two major functionaliti
 The Sprint 1 documentation and strategic BPMN model were uploaded to Github.
 
 These documents have served as a base for Sprint 2 work.
+
 ## 4. Sprint 2 Plan
 
 ### Sprint 2 Goal
@@ -104,9 +105,10 @@ Objective of Sprint 2 is to create the stakeholder model and operational process
 | Camunda process testing | Group | Conducted | Conduct resolution of execution access and evidence collection |
 | Backlog and progress monitoring | Elvis | Conducted | Conduct update after group review |
 
-Status notes: "Uploaded/imported" means that the document is uploaded. This does not mean that the process was implemented/executed successfully.
+**Status notes:** "Uploaded/imported" means that the document is uploaded. This does not mean that the process was implemented/executed successfully.
 
-## 4.1 Strategic BPMN Progress
+### 4.1 Strategic BPMN Progress
+
 The strategic BPMN from Sprint 1 has been improved to add more details to the two chosen functionalities.
 For F1, the BPMN includes product validation, correction requests, organic certification verification, publication and rejection options.
 For F2, the BPMN includes inventory update, stock and seasonal availability check.
@@ -114,25 +116,31 @@ For F2, the BPMN includes inventory update, stock and seasonal availability chec
 Additionally, an inventory update path has been created so that the already existing products can be updated without submitting a new listing.
 The connection between F1 and F2 has also been checked. In the revised Camunda version, the difference between published and rejected listings is determined before moving to inventory management.
 The strategic BPMN is non-executable as it describes the overview of the business process, not the executable implementation of it.
-Current Position: Latest changes were made in Camunda and no modelling issues were found in the Design tab. Latest version has to be exported to GitHub and reviewed by the group.
+**Current Position:** Latest changes were made in Camunda and no modelling issues were found in the Design tab. Latest version has to be exported to GitHub and reviewed by the group.
 
-## 4.2 Operational BPMN Progress
+### 4.2 Operational BPMN Progress
+
 The group chose Moses' F1 and F2 operational BPMNs.
 The following editable BPMN files are stored in GitHub:
-File and Purpose
-F1-Product-Listing-Validation.bpmn	Product submission, validation and publication
-F1a-Verify-Organic-Certification.bpmn	Organic certification verification
-F2-Inventory-Seasonal-Availability.bpmn	Stock and seasonal availability update
-F2a-Evaluate-Product-Availability.bpmn	Product availability evaluation
+
+| File | and Purpose |
+|---|---|
+| `F1-Product-Listing-Validation.bpmn` | Product submission, validation and publication |
+| `F1a-Verify-Organic-Certification.bpmn` | Organic certification verification |
+| `F2-Inventory-Seasonal-Availability.bpmn` | Stock and seasonal availability update |
+| `F2a-Evaluate-Product-Availability.bpmn` | Product availability evaluation |
+
 PNG images are also available.
 All four BPMN files have been imported to the UWE Camunda Web Modeler project on 17 November 2026.
 No design issues were found in the F1 diagram. Four information notices about the usage of the external resources were shown in its implementation review.
 F2 process has three major triggers:
-* T1: Producer updates stock/seasonal availability information.
-* T2: Customer order decreases stock quantity.
-* T3: Daily check of seasonal availability takes place at 00:05.
+
+- T1: Producer updates stock/seasonal availability information.
+- T2: Customer order decreases stock quantity.
+- T3: Daily check of seasonal availability takes place at 00:05.
+
 In addition, F2 has stock discrepancy management and administrator review path.
-Current Position: Both operational models are ready to be reviewed and configured. The end-to-end process execution has not been successful yet.
+**Current Position:** Both operational models are ready to be reviewed and configured. The end-to-end process execution has not been successful yet.
 
 ## 5. Sprint 2 Testing
 
@@ -207,6 +215,7 @@ Following the December implementation and modelling updates, the main implementa
 Sprint 2 creates the necessary stakeholder relations, operational procedures and Camunda implementation that are needed for the subsequent stage of the development process. The models and implementation created in Sprint 2 will be the basis for Sprint 3.
 
 ### Sprint 3 – Completion, Testing and Evaluation
+
 This sprint will concentrate on the completion and improvement of the BRFN Digital Marketplace implementation.
 
 ### Planned Activities
@@ -221,7 +230,7 @@ This sprint will concentrate on the completion and improvement of the BRFN Digit
 
 Sprint 3 will utilise the results from Sprint 2 to complete, test and evaluate the solution.
 
-## 10.1 Sprint 3 Task Tracker
+### 10.1 Sprint 3 Task Tracker
 
 **Last reviewed:** 8 December 2026
 
@@ -268,7 +277,7 @@ F1 reminder and archive behaviour passed with shortened timers (PT1M and PT2M); 
 
 Final group evidence review, contribution agreement and demonstration preparation remain to be confirmed. GitHub issues #35–#39 are not changed by this backlog update.
 
-### 11 Acceptance criteria for Sprint 3 tasks
+## 11 Acceptance criteria for Sprint 3 tasks
 
 The completion of all tasks in Sprint 3 will be conditioned upon the existence of proof.
 
@@ -281,7 +290,7 @@ Proof might consist of:
 - Screenshots from process execution.
 - Related GitHub commits and documentation.
 
-### 12 Next actions
+## 12 Next actions
 
 | Priority | Action | Expected outcome |
 |---|---|---|
