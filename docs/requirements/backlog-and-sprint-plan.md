@@ -273,7 +273,7 @@ The previous validation-worker, alternative-path testing, F2 regression, live F1
 
 F1 reminder and archive behaviour passed with shortened timers (PT1M and PT2M); the production durations P3D and P7D were restored and redeployed. Full-duration execution is not claimed.
 
-Final group evidence review, contribution agreement and demonstration preparation remain to be confirmed. GitHub issues #35–#39 are not changed by this backlog update.
+Final group evidence review, and demonstration preparation remain to be confirmed. 
 
 ## 11 Acceptance criteria for Sprint 3 tasks
 
