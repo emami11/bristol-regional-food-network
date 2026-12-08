@@ -92,7 +92,7 @@ Objective of Sprint 2 is to create the stakeholder model and operational process
 |---|---|---|---|
 | i* Strategic Dependency model | Group / i* members | Model is uploaded | Conduct final group review |
 | i* Strategic Rationale model | Ayo | Model is uploaded | Conduct consistency check against SD |
-| Strategic BPMN improvement | Noyo | BPMN updated on Camunda | Export current version and conduct review |
+| Strategic BPMN improvement | Elvis | BPMN updated on Camunda | Export current version and conduct review |
 | F1 operational BPMN | Moses, Elvis | BPMN uploaded and imported | Conduct implementation review and test process |
 | F1a organic certification subprocess | Moses | BPMN uploaded and imported | Conduct review of call activity and process configuration |
 | F2 operational BPMN | Moses | BPMN uploaded and imported | Conduct implementation review and test process |
